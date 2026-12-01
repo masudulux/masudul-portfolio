@@ -1004,6 +1004,24 @@ section.kw-block { padding-block: var(--s5) 0; }
 .lbox::backdrop { background: transparent; }
 .lbox img { max-width: min(100%, 1600px); max-height: calc(100vh - 32px); width: auto; height: auto; border-radius: 8px; }
 .lbox button { position: fixed; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .08); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+
+/* ==== Case study summary + calmer motion (Dec 2026) ==== */
+.c-tldr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0 calc(50% - min(50vw - 20px, 34rem)) var(--s5); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.c-tldr > div { padding: 1.2rem 1.3rem 1.3rem; min-width: 0; }
+.c-tldr > div + div { border-left: 1px solid var(--line); }
+.c-tldr .label { display: block; margin-bottom: .55rem; color: var(--accent); }
+.c-tldr p { font-size: .98rem; line-height: 1.55; color: var(--fg) !important; margin: 0; }
+.c-body .c-wins-lg { margin-top: var(--s3); padding-left: 0; }
+.c-body .c-wins-lg li { margin-top: 0; }
+@media (min-width: 761px) { .c-body .c-wins-lg:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { body.has-map .c-tldr { margin-inline: calc(50% - min(50vw - 256px, 34rem)); } }
+@media (max-width: 760px) { .c-tldr { grid-template-columns: 1fr; margin-inline: 0; } .c-tldr > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+/* Skills strip under the hero: static and wrapped instead of scrolling */
+.marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.marquee-track { animation: none !important; width: auto; flex-wrap: wrap; justify-content: center; row-gap: .5rem; transform: none !important; }
+.marquee-track span:nth-child(n+11) { display: none; }
+.marquee-track span:nth-child(10)::after { display: none; }
+@media (max-width: 640px) { .marquee span { font-size: .95rem; padding-inline: .55rem; gap: 1.1rem; } }
 </style>
 </head>
 <body class="on-case">
@@ -1044,36 +1062,31 @@ section.kw-block { padding-block: var(--s5) 0; }
     </header>
     <figure class="c-cover"><img src="assets/p/bidding/7f90be4e.webp" srcset="assets/p/bidding/7f90be4e-800.webp 800w, assets/p/bidding/7f90be4e.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="850" alt="A Bidding Strategy and Tiny Tweaks Transformed Truck Hiring Prices" loading="eager" fetchpriority="high" decoding="async"></figure>
     <div class="c-body">
-<h2>Introduction</h2>
-<p>Today, I'll share an interesting story about how a single bidding position transformed the entire truck market pricing structure. This story unfolds within the operations of <a href="https://trucklagbe.com/en/home/" target="_blank" rel="noopener">Truck Lagbe Ltd</a>., a company specializing in truck hiring facilitated through a unique bidding process.</p>
-<h2>The Bidding Process</h2>
-<p>In the <a href="https://trucklagbe.com/en/home/" target="_blank" rel="noopener">Truck Lagbe Ltd</a>. system, users needing a truck submit a request via an app, specifying their location. Meanwhile, truck owners place bids, setting their desired trip fares. Customers then select a bid that suits their preference, often opting for the lowest offer.</p>
-<h2>Challenges Encountered</h2>
-<p>However, this system presented two major challenges:</p>
-<ol><li>
-<b>Excessive Customer Care Calls</b>: Truck owners often call to request additional benefits. A primary concern for them is knowing how much to bid to secure a trip.
-</li><li>
-<b>Rising Truck Fares</b>: Customers complained about the continuous increase in truck fares, leading to a decrease in hiring requests on our platform.
-</li></ol>
-<h2>The Innovative Solution</h2>
-<p>After much deliberation, we agreed upon a transformative solution.</p>
-<p><b>Bidding Position</b></p>
-<p>I have decided to display the position of a truck owner's bid in comparison to others while keeping the actual bid amounts (in BDT) hidden. This allowed truck owners to see how their bids ranked without knowing the exact figures placed by others.</p>
+<aside class="c-tldr" aria-label="Summary">
+<div><span class="label">Problem</span><p>Truck owners kept calling support to ask how much to bid, and fares kept rising until customers sent fewer hiring requests.</p></div>
+<div><span class="label">What I did</span><p>Showed each owner where their bid ranks without revealing anyone's amount, and capped bid edits at five.</p></div>
+<div><span class="label">Result</span><p>47% fewer customer-care calls, 10% more truck hiring requests, and fares settled at more reasonable levels.</p></div>
+</aside>
+<h2>Context</h2>
+<p>Truck Lagbe matches people who need a truck with truck owners through bidding. A customer posts a request with their location, owners bid the fare they want for the trip, and the customer picks a bid, usually the lowest.</p>
+<h2>The problem</h2>
+<ul>
+<li><b>Owners were bidding blind.</b> Their most common question to customer care was how much to bid to win a trip, which flooded the helpline.</li>
+<li><b>Fares kept climbing.</b> Customers complained about rising prices, and hiring requests on the platform dropped.</li>
+</ul>
+<h2>The solution</h2>
+<p>Two small changes to the bidding screen.</p>
+<h3>1. Show the bid's position, not the price</h3>
+<p>Each owner sees where their bid ranks against the others, while the actual amounts in BDT stay hidden. Owners know if they're competitive without seeing what anyone else charged.</p>
 <figure><img src="assets/p/bidding/c3e88faa.webp" srcset="assets/p/bidding/c3e88faa-800.webp 800w, assets/p/bidding/c3e88faa.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="1003" alt="Bidding Position" loading="lazy" decoding="async"><figcaption>Bidding Position</figcaption></figure>
-<p><b>Bid Edit Restrictions</b></p>
-<p>Additionally, I have implemented a minor but crucial tweak: truck owners could edit their bid to improve their position, but only up to <b>five times</b>. This limitation prevented excessive system strain and stopped owners from minutely adjusting bids to <b>guess competitors' truck owner prices.</b></p>
+<h3>2. Cap bid edits at five</h3>
+<p>Owners can edit a bid to move up the list, but only five times. That kept load on the system down and stopped owners from nudging their price a little at a time to work out a competitor's fare.</p>
 <figure><img src="assets/p/bidding/7817f145.webp" srcset="assets/p/bidding/7817f145-800.webp 800w, assets/p/bidding/7817f145.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="1003" alt="Bid Edit Restrictions" loading="lazy" decoding="async"><figcaption>Bid Edit Restrictions</figcaption></figure>
-<h2>Impactful Results</h2>
-<p>The outcomes of these seemingly minor adjustments were remarkable:</p>
-<ul><li>
-A significant 47% reduction in inbound calls to our customer care helpline.
-</li><li>
-Truck owners started lowering their bids to achieve a higher position in the bid list, standardizing market rates to a more reasonable level.
-</li><li>
-A 10% increase in customer requests for truck hiring on our platform.
-</li></ul>
-<h2>Conclusion</h2>
-<p>This case study demonstrates the power of strategic adjustments in digital platforms. By fine-tuning our bidding process, we not only enhanced operational efficiency but also fostered a more competitive and fair marketplace. It's a testament to how small changes can lead to significant impacts in the digital world of commerce.</p>
+<h2>Impact</h2>
+<ul class="c-wins c-wins-lg" aria-label="Results"><li><b>&minus;47%</b><span>inbound customer-care calls</span></li><li><b>+10%</b><span>truck hiring requests</span></li><li><b>5</b><span>edits per bid, at most</span></li></ul>
+<p>To move up the list, owners started lowering their bids, which brought market fares down to a more reasonable level.</p>
+<h2>What I took away</h2>
+<p>Small, well-placed changes to a marketplace can change how the whole market behaves. Giving owners just enough information made the process more efficient and the marketplace fairer.</p>
     </div>
     <nav class="c-next" aria-label="More projects">
       <a href="/work/pitchdeck/"><span class="label">Previous</span><b>Truck hiring web platform pitch</b></a>
@@ -1682,7 +1695,7 @@ document.querySelectorAll('.kc').forEach(function (c) {
   map.innerHTML = '<div class="t"><span>On this page</span><span>' + mins + ' min</span></div><ol>' +
     hs.map(function (h) { return '<li><a href="#' + h.id + '">' + h.textContent.trim() + '</a></li>'; }).join('') + '</ol>';
   var out = document.createElement('aside'); out.className = 'cout'; out.setAttribute('aria-label', 'Project summary');
-  var wins = art.querySelectorAll('.c-wins li'), html;
+  var wins = art.querySelectorAll('.c-head .c-wins li'), html;
   if (wins.length) {
     html = '<div class="t"><span>Outcome</span></div><dl>' + [].map.call(wins, function (li) {
       return '<div><dt>' + li.querySelector('b').textContent + '</dt><dd>' + li.querySelector('span').textContent + '</dd></div>';

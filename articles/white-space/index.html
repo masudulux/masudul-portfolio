@@ -1004,6 +1004,24 @@ section.kw-block { padding-block: var(--s5) 0; }
 .lbox::backdrop { background: transparent; }
 .lbox img { max-width: min(100%, 1600px); max-height: calc(100vh - 32px); width: auto; height: auto; border-radius: 8px; }
 .lbox button { position: fixed; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .08); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+
+/* ==== Case study summary + calmer motion (Dec 2026) ==== */
+.c-tldr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0 calc(50% - min(50vw - 20px, 34rem)) var(--s5); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.c-tldr > div { padding: 1.2rem 1.3rem 1.3rem; min-width: 0; }
+.c-tldr > div + div { border-left: 1px solid var(--line); }
+.c-tldr .label { display: block; margin-bottom: .55rem; color: var(--accent); }
+.c-tldr p { font-size: .98rem; line-height: 1.55; color: var(--fg) !important; margin: 0; }
+.c-body .c-wins-lg { margin-top: var(--s3); padding-left: 0; }
+.c-body .c-wins-lg li { margin-top: 0; }
+@media (min-width: 761px) { .c-body .c-wins-lg:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { body.has-map .c-tldr { margin-inline: calc(50% - min(50vw - 256px, 34rem)); } }
+@media (max-width: 760px) { .c-tldr { grid-template-columns: 1fr; margin-inline: 0; } .c-tldr > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+/* Skills strip under the hero: static and wrapped instead of scrolling */
+.marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.marquee-track { animation: none !important; width: auto; flex-wrap: wrap; justify-content: center; row-gap: .5rem; transform: none !important; }
+.marquee-track span:nth-child(n+11) { display: none; }
+.marquee-track span:nth-child(10)::after { display: none; }
+@media (max-width: 640px) { .marquee span { font-size: .95rem; padding-inline: .55rem; gap: 1.1rem; } }
 </style>
 <meta property="article:published_time" content="2026-11-03">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "White Space Isn’t Empty Space. It’s Your Loudest Design Tool.", "description": "Almost every new designer makes the same mistake. They look at a screen, see an empty area, and feel like they're wasting it. So they add something: another button, another icon, another banner. Just to fill the gap. I've done this too. It's natural. But it's backwards.", "datePublished": "2026-11-03", "url": "https://hellomasudul.com/articles/white-space/", "mainEntityOfPage": "https://medium.com/@masudul.ux/white-space-isnt-empty-space-it-s-your-loudest-design-tool-7fa2ac535183", "image": "https://hellomasudul.com/assets/og/a-white-space.jpg", "inLanguage": "en", "author": {"@id": "https://hellomasudul.com/#person", "@type": "Person", "name": "Masudul Haque", "url": "https://hellomasudul.com/"}}</script>
@@ -1679,7 +1697,7 @@ document.querySelectorAll('.kc').forEach(function (c) {
   map.innerHTML = '<div class="t"><span>On this page</span><span>' + mins + ' min</span></div><ol>' +
     hs.map(function (h) { return '<li><a href="#' + h.id + '">' + h.textContent.trim() + '</a></li>'; }).join('') + '</ol>';
   var out = document.createElement('aside'); out.className = 'cout'; out.setAttribute('aria-label', 'Project summary');
-  var wins = art.querySelectorAll('.c-wins li'), html;
+  var wins = art.querySelectorAll('.c-head .c-wins li'), html;
   if (wins.length) {
     html = '<div class="t"><span>Outcome</span></div><dl>' + [].map.call(wins, function (li) {
       return '<div><dt>' + li.querySelector('b').textContent + '</dt><dd>' + li.querySelector('span').textContent + '</dd></div>';

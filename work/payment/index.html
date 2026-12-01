@@ -1004,6 +1004,24 @@ section.kw-block { padding-block: var(--s5) 0; }
 .lbox::backdrop { background: transparent; }
 .lbox img { max-width: min(100%, 1600px); max-height: calc(100vh - 32px); width: auto; height: auto; border-radius: 8px; }
 .lbox button { position: fixed; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .08); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+
+/* ==== Case study summary + calmer motion (Dec 2026) ==== */
+.c-tldr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0 calc(50% - min(50vw - 20px, 34rem)) var(--s5); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.c-tldr > div { padding: 1.2rem 1.3rem 1.3rem; min-width: 0; }
+.c-tldr > div + div { border-left: 1px solid var(--line); }
+.c-tldr .label { display: block; margin-bottom: .55rem; color: var(--accent); }
+.c-tldr p { font-size: .98rem; line-height: 1.55; color: var(--fg) !important; margin: 0; }
+.c-body .c-wins-lg { margin-top: var(--s3); padding-left: 0; }
+.c-body .c-wins-lg li { margin-top: 0; }
+@media (min-width: 761px) { .c-body .c-wins-lg:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { body.has-map .c-tldr { margin-inline: calc(50% - min(50vw - 256px, 34rem)); } }
+@media (max-width: 760px) { .c-tldr { grid-template-columns: 1fr; margin-inline: 0; } .c-tldr > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+/* Skills strip under the hero: static and wrapped instead of scrolling */
+.marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.marquee-track { animation: none !important; width: auto; flex-wrap: wrap; justify-content: center; row-gap: .5rem; transform: none !important; }
+.marquee-track span:nth-child(n+11) { display: none; }
+.marquee-track span:nth-child(10)::after { display: none; }
+@media (max-width: 640px) { .marquee span { font-size: .95rem; padding-inline: .55rem; gap: 1.1rem; } }
 </style>
 </head>
 <body class="on-case">
@@ -1044,155 +1062,87 @@ section.kw-block { padding-block: var(--s5) 0; }
     </header>
     <figure class="c-cover"><img src="assets/p/payment/3a070b94.webp" srcset="assets/p/payment/3a070b94-800.webp 800w, assets/p/payment/3a070b94.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="900" alt="Transforming Self-Payment Distribution: Sending Money with Just Three Taps" loading="eager" fetchpriority="high" decoding="async"></figure>
     <div class="c-body">
-<h2>Overview</h2>
-<p>In the ever-evolving landscape of financial transactions, efficiency is paramount. The disbursement process for Suppliers (Owner App Users) and Admin Panel Users(Internal Panel) currently stands as a manual and time-consuming endeavor. Recognizing the need for a more streamlined approach, our Payment Disbursement project aims to empower Owner App Users and Admin Panel Users alike, revolutionizing the way payments are disbursed.</p>
-<h2>Problem Statement</h2>
-<p>The existing disbursement process for both Owner App Users and Admin Panel Users is marred by manual interventions, leading to inefficiencies and prolonged processing times. This not only hampers productivity but also introduces the potential for errors and delays in financial transactions.</p>
-<p>Suppliers experience a lack of transparency, making it challenging to track and reconcile disbursements promptly.</p>
-<p>This complexity in the disbursement process not only diminishes user satisfaction but also hampers the agility and autonomy of our suppliers in managing their financial transactions.</p>
-<p>Waiting on external entities for disbursement not only prolongs the processing time but also subjects our operations to the varying timelines and potential bottlenecks of these third-party services. The lack of control hampers our ability to provide timely disbursements, impacting user satisfaction and the overall reliability of our disbursement processes.</p>
+<aside class="c-tldr" aria-label="Summary">
+<div><span class="label">Problem</span><p>Truck owners waited on a manual, multi-team process to get their earnings paid out, with no way to see when the money would arrive.</p></div>
+<div><span class="label">What I did</span><p>Designed self-serve withdrawals to bKash and Nagad inside the Owner App, from PIN setup to error states, and delivered the PRD the team built from.</p></div>
+<div><span class="label">Result</span><p>App engagement up 45%. 60% of transactions now use in-app payouts, and a withdrawal takes 3 taps and 40 to 50 seconds.</p></div>
+</aside>
+<h2>Context</h2>
+<p>Truck owners on Truck Lagbe see what they've earned in the Owner App wallet. Getting that money out was the hard part. Every payout went through the admin panel by hand, passed between teams and waited on outside services, so it was slow, open to mistakes and hard for owners to follow.</p>
+<h2>My role</h2>
+<p>Product Designer, working with Product Manager Onez Chowdhury. I ran discovery, mapped the flows, designed the app screens, delivered the PRD, joined the integration meetings with bKash and Nagad, and supported UAT through rollout.</p>
+<p><b>Tools:</b> Figma, FigJam, Notion, Trello, Mixpanel.</p>
+<h2>The problem</h2>
+<ul>
+<li><b>Too many hands.</b> Each disbursement took 3 to 4 manual steps across teams, which cost time and invited errors.</li>
+<li><b>No visibility.</b> Owners couldn't track or reconcile their payouts, so they had to wait and ask.</li>
+<li><b>Outside timelines.</b> Relying on third parties meant we couldn't promise when money would land.</li>
+</ul>
 <h2>Goals</h2>
-<ol><li>
-Streamline the disbursement process by eliminating 3-4 manual steps, significantly reducing the time required for other relevant teams.
-</li><li>
-Minimize human intervention which will enhance the accuracy and reliability of financial transactions. This not only mitigates the risk of errors but also fosters a more secure and trustworthy disbursement system.
-</li><li>
-We aspire to empower our Owner App Users by providing them with a user-friendly, direct means of transferring funds. This strategic move aims to attract and retain users, positioning the Owner App as a go-to platform for efficient and convenient financial transactions.
-</li></ol>
-<h2>Tools Used</h2>
-<p>Figma, Notion, Trello, FigJam, Mixpanel</p>
-<h2>Discover Phase</h2>
-<p><b>Research:  </b></p>
-<p><i><b>Existing Process:</b></i></p>
+<ol>
+<li>Remove the 3 to 4 manual steps between teams.</li>
+<li>Cut human intervention so payouts are accurate and secure.</li>
+<li>Give owners a direct, self-serve way to move their money, and a reason to keep using the Owner App.</li>
+</ol>
+<h2>Discovery</h2>
+<p>I started by mapping how money moved today, then sketched the target process at a high level.</p>
+<h3>Existing process</h3>
 <figure><img src="assets/p/payment/95ef9641.webp" srcset="assets/p/payment/95ef9641-800.webp 800w, assets/p/payment/95ef9641.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="1335" alt="Owner app payment disbursement: Discover Phase" loading="lazy" decoding="async"></figure>
-<p><i><b>High-Level Plan:</b></i></p>
+<h3>High-level plan</h3>
 <figure><img src="assets/p/payment/a2104714.webp" srcset="assets/p/payment/a2104714-800.webp 800w, assets/p/payment/a2104714.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="1200" alt="Owner app payment disbursement: Discover Phase, screen 2" loading="lazy" decoding="async"></figure>
-<p><i><b>Pathao Driver App:</b></i></p>
-<p>Digital Credit → Withdraw Request → Enter Amount → Desired Method (Bkash/ Bank) → Successfully Disbursed</p>
-<h3>Communication with MFS Companies:</h3>
-<p>In our drive to streamline disbursement processes, we are actively pursuing strategic partnerships with leading Mobile Financial Services (MFS) companies. Our approach prioritizes open communication channels, customization for unique requirements, robust API integration, and a commitment to a user-centric experience.</p>
-<p>By ensuring continuous testing, and quality assurance, and embracing an agile development methodology, we aim to forge seamless collaborations. This approach not only adheres to industry standards but also exceeds user expectations, setting new benchmarks in the realm of payment disbursement.</p>
-<h3>Product Requirement:</h3>
-<ul><li>
-Wallet Disbursement: Owner App users should be able to disburse money from their Apni Paben wallet of TL Transport.
-</li><li>
-MFS Account Selection: Owner App users should be able to select any of their desired MFS accounts (such as Bkash or Nagad) for the disbursement process.
-</li><li>
-Money Transfer: Once an MFS account is selected, the money should be automatically deducted from the Owner App user's wallet and transferred to the selected MFS account.
-</li><li>
-Transaction History: Owner App users should be able to view their transaction history, including the date, time, amount, and MFS account details of the disbursed amount.
-</li><li>
-Users can securely store a portion of their funds within the Owner App, allowing them to manage and retain control over their remaining amounts safely.
-</li></ul>
-<h3>User Flow</h3>
+<h3>Benchmark</h3>
+<p>Pathao's driver app already let drivers cash out their earnings: <b>Digital credit → Withdraw request → Enter amount → Choose bKash or bank → Disbursed.</b></p>
+<h3>Working with MFS partners</h3>
+<p>Payouts depend on mobile financial services, so we worked closely with bKash and Nagad from the start on API integration, their specific requirements and joint testing.</p>
+<h2>Requirements</h2>
+<ul>
+<li><b>Wallet withdrawal.</b> Owners withdraw from their Apni Paben wallet in the app.</li>
+<li><b>Choose an account.</b> Owners pick any of their MFS accounts, such as bKash or Nagad.</li>
+<li><b>Automatic transfer.</b> Once an account is chosen, the amount leaves the wallet and lands in that account.</li>
+<li><b>History.</b> Owners see each payout's date, time, amount and account.</li>
+<li><b>Keep a balance.</b> Owners can leave part of their money in the app and stay in control of it.</li>
+</ul>
+<h2>Design</h2>
+<h3>User flow</h3>
 <figure><img src="assets/p/payment/4350546f.webp" srcset="assets/p/payment/4350546f-800.webp 800w, assets/p/payment/4350546f.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="2668" alt="Owner app payment disbursement: User Flow" loading="lazy" decoding="async"></figure>
-<h2>Design Flow</h2>
-<h3>1. Pin set</h3>
+<h3>1. Set a PIN</h3>
 <figure><img src="assets/p/payment/059f137c.webp" srcset="assets/p/payment/059f137c-800.webp 800w, assets/p/payment/059f137c.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="832" alt="Owner app payment disbursement: 1. Pin set" loading="lazy" decoding="async"></figure>
-<p>Upon first opening the app, a user sets a 4-digit PIN, verified through a one-time password (OTP) sent via SMS on their account mobile number. Successful OTP validation confirms the PIN, granting app access. In case of OTP issues, options to retry or request a new OTP are available. The process ensures secure first-time user access.</p>
-<h3>2. Withdrawal first-time journey</h3>
+<p>On first open, the owner sets a 4-digit PIN and confirms it with a one-time code sent by SMS to their account number. If the code fails, they can retry or ask for a new one.</p>
+<h3>2. First withdrawal</h3>
 <figure><img src="assets/p/payment/b0525d9b.webp" srcset="assets/p/payment/b0525d9b-800.webp 800w, assets/p/payment/b0525d9b.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="1490" alt="Owner app payment disbursement: 2. Withdrawal first-time journey" loading="lazy" decoding="async"></figure>
-<p>For the "Withdrawal First-Time Journey":</p>
-<p>In this flow, a user selects their preferred Mobile Financial Service (MFS) account for the first-time withdrawal process. They then input the withdrawal amount and the account number to which the funds will be transferred. The user has the option to save this account number for future transactions. After entering their PIN, the amount is transferred to the chosen MFS account. If the entered phone number isn't linked to the specified MFS account, the process will display an error, indicating the mismatch. This flow streamlines the withdrawal process for first-time users, ensuring convenience and security.</p>
-<h3>3. The Happy Path</h3>
+<p>The owner picks an MFS account, enters the amount and the account number, and can save that number for next time. After the PIN, the money is sent. If the number isn't registered with that MFS, the app says so before anything moves.</p>
+<h3>3. The happy path: saved accounts</h3>
 <figure><img src="assets/p/payment/bd76b715.webp" srcset="assets/p/payment/bd76b715-800.webp 800w, assets/p/payment/bd76b715.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="1490" alt="Owner app payment disbursement: 3. The Happy Path" loading="lazy" decoding="async"></figure>
-<p>For the "Withdrawal for Saved Numbers":</p>
-<p>This streamlined process begins when a user opts to withdraw funds using a previously saved account number. The user simply selects the saved account from the list, eliminating the need to re-enter account details. Next, the user inputs the desired withdrawal amount. The final step involves entering their PIN to authenticate and approve the transaction. This efficient flow facilitates quick and secure withdrawals for users who have saved their account details, enhancing the overall user experience.</p>
-<h3>3. Sending money to others</h3>
+<p>Returning owners pick a saved account, enter the amount and confirm with their PIN. That's the three-tap withdrawal.</p>
+<h3>4. Sending money to others</h3>
 <figure><img src="assets/p/payment/e4aa4710.webp" srcset="assets/p/payment/e4aa4710-800.webp 800w, assets/p/payment/e4aa4710.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="832" alt="Owner app payment disbursement: 3. Sending money to others" loading="lazy" decoding="async"></figure>
-<h3>4. Unexpected Error</h3>
+<h3>5. Errors</h3>
 <figure><img src="assets/p/payment/19cc3035.webp" srcset="assets/p/payment/19cc3035-800.webp 800w, assets/p/payment/19cc3035.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="832" alt="Owner app payment disbursement: 4. Unexpected Error" loading="lazy" decoding="async"></figure>
-<h3>Expected Errors:</h3>
-<ul><li>
-Restriction on Amount of Transaction per day
-</li><li>
-Restriction on Amount of Transaction at a time
-</li><li>
-Cannot exceed Owner Gets Balance
-</li><li>
-Cannot enter Wrong PIN 3 times
-</li><li>
-Multiple Device Error
-</li></ul>
-<h2>Development Phase</h2>
-<h3 class="h4">1. Initial Requirement Brief:</h3>
-<ul><li>
-<b>Objective:</b> To comprehensively understand the project requirements and set the foundation for the development process.
-</li><li>
-<b>Activities:</b>
-<ul><li>
-Conducted a detailed analysis of the project goals and requirements.
-</li><li>
-Delivered a comprehensive Requirement Brief, outlining the key components for development.
-</li></ul>
-</li></ul>
-<h4>2. Asset Delivery:</h4>
-<ul><li>
-<b>Objective:</b> Ensure that all necessary assets for development, including the PRD (Product Requirements Document) and Design elements, are available to the development team.
-</li><li>
-<b>Activities:</b>
-<ul><li>
-Delivered the PRD encompassing Design File, Goal, Requirement Description, Success Metrics, Impact on other products, Error Cases, Mixpanel Integration Details, Security Measures, Operational SOP, Core Functionality Description, User Story/Acceptance Criteria, Flow Chart, and Decision Log.
-</li></ul>
-</li></ul>
-<h4>3. Tech Development Kick-off:</h4>
-<ul><li>
-<b>Objective:</b> Initiate the technical development process based on the delivered assets.
-</li><li>
-<b>Activities:</b>
-<ul><li>
-Developers commenced coding based on the PRD, following best practices and coding standards.
-</li></ul>
-</li></ul>
+<p>Limits and safety checks we designed for:</p>
+<ul>
+<li>Daily transaction limit</li>
+<li>Per-transaction limit</li>
+<li>Amount above the Owner Gets balance</li>
+<li>Three wrong PIN attempts</li>
+<li>Signed in on multiple devices</li>
+</ul>
+<h2>Delivery</h2>
+<ol>
+<li><b>Requirement brief</b> to set scope with the team.</li>
+<li><b>PRD</b> with the design file, goals, success metrics, error cases, Mixpanel events, security measures, operational SOP, user stories, flow chart and decision log.</li>
+<li><b>Development kick-off</b> from the PRD.</li>
+</ol>
 <figure><img src="assets/p/payment/99cf5253.webp" srcset="assets/p/payment/99cf5253-800.webp 800w, assets/p/payment/99cf5253.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="936" alt="Owner app payment disbursement: 3. Tech Development Kick-off" loading="lazy" decoding="async"></figure>
-<h4>4. Third-Party Integration Meetings:</h4>
-<ul><li>
-<b>Objective:</b> Facilitate seamless integration with third-party services, specifically Bkash and Nagad, crucial components of the project.
-</li><li>
-<b>Activities:</b>
-<ul><li>
-Conducted multiple meetings with representatives from Bkash and Nagad to discuss integration details and ensure compatibility with their systems.
-</li><li>
-Addressed any potential challenges and established a clear communication channel for ongoing collaboration.
-</li></ul>
-</li></ul>
-<h4>5. Completion of Development:</h4>
-<ul><li>
-<b>Objective:</b> Reach the conclusion of the development phase with all core features implemented and tested.
-</li><li>
-<b>Activities:</b>
-<ul><li>
-Conducted thorough testing, to identify and resolve any issues.
-</li><li>
-Refined and polished the codebase to meet performance and security standards.
-</li></ul>
-</li></ul>
-<h4>6. Server Integration:</h4>
-<ul><li>
-<b>Objective:</b> Initiate the integration of the developed solution with the server infrastructure.
-</li><li>
-<b>Activities:</b>
-<ul><li>
-Ensured the smooth deployment of the developed solution onto the designated servers.
-</li><li>
-Monitored server performance and addressed any compatibility issues during the integration process.
-</li></ul>
-</li></ul>
-<h2>UAT</h2>
-<p>The Payment Disbursement project undergoes User Acceptance Testing (UAT), involving representatives from relevant teams. Supply Team receives training to engage directly with suppliers and Owner App Users. The CX Team is integrated for full-time user support. The Accounts Team collaborates on understanding the process, and post-UAT, decisions on accounting entries and control measures are implemented. This ensures a robust system, user satisfaction, and accountability in financial processes for a successful rollout.</p>
+<ol start="4">
+<li><b>bKash and Nagad integration</b> meetings to agree on details and keep a direct line open.</li>
+<li><b>Testing</b> to find and fix issues before release.</li>
+<li><b>Server rollout</b>, with performance monitored during integration.</li>
+<li><b>UAT</b> with the Supply team (trained to onboard owners), the CX team (full-time support) and the Accounts team (accounting entries and controls).</li>
+</ol>
 <div class="c-row"><figure><img src="assets/p/payment/3f53c360.webp" srcset="assets/p/payment/3f53c360-800.webp 800w, assets/p/payment/3f53c360.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="1200" alt="Owner app payment disbursement: UAT" loading="lazy" decoding="async"></figure><figure><img src="assets/p/payment/d155ce02.webp" width="683" height="911" alt="Owner app payment disbursement: UAT, screen 2" loading="lazy" decoding="async"></figure><figure><img src="assets/p/payment/b479af21.webp" srcset="assets/p/payment/b479af21-800.webp 800w, assets/p/payment/b479af21.webp 1600w" sizes="(max-width: 1100px) 100vw, 1088px" width="1600" height="1197" alt="Owner app payment disbursement: UAT, screen 3" loading="lazy" decoding="async"></figure></div>
-<h2>Success Metrics</h2>
-<ul><li>
-User Engagement Increased on the App: 45%
-</li><li>
-Percentage of user transactions involving App payment disbursement: 60%
-</li><li>
-Average time taken for a disbursement transaction to complete: 3 clicks, 40-50 seconds
-</li><li>
-Owner App Download Increased: 12%
-</li><li>
-Disbursed using Bkash: 60%, Disbursed using Nagad: 40%
-</li></ul>
+<h2>Impact</h2>
+<ul class="c-wins c-wins-lg" aria-label="Results"><li><b>+45%</b><span>engagement in the Owner App</span></li><li><b>60%</b><span>of transactions use in-app payouts</span></li><li><b>40&ndash;50s</b><span>per withdrawal, in 3 taps</span></li><li><b>+12%</b><span>Owner App downloads</span></li></ul>
+<p>Owners now choose where their money goes: 60% of payouts go to bKash and 40% to Nagad.</p>
     </div>
     <nav class="c-next" aria-label="More projects">
       <a href="/work/bidding/"><span class="label">Previous</span><b>Bidding position and edit limits</b></a>
@@ -1801,7 +1751,7 @@ document.querySelectorAll('.kc').forEach(function (c) {
   map.innerHTML = '<div class="t"><span>On this page</span><span>' + mins + ' min</span></div><ol>' +
     hs.map(function (h) { return '<li><a href="#' + h.id + '">' + h.textContent.trim() + '</a></li>'; }).join('') + '</ol>';
   var out = document.createElement('aside'); out.className = 'cout'; out.setAttribute('aria-label', 'Project summary');
-  var wins = art.querySelectorAll('.c-wins li'), html;
+  var wins = art.querySelectorAll('.c-head .c-wins li'), html;
   if (wins.length) {
     html = '<div class="t"><span>Outcome</span></div><dl>' + [].map.call(wins, function (li) {
       return '<div><dt>' + li.querySelector('b').textContent + '</dt><dd>' + li.querySelector('span').textContent + '</dd></div>';

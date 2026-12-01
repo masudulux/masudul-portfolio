@@ -915,6 +915,95 @@ section.kw-block { padding-block: var(--s5) 0; }
   .kw-ctl { justify-content: flex-end; }
 }
 @media (prefers-reduced-motion: reduce) { .kw-q, .kw-q.on { transition: none; transform: none; } .kw-strip.run .kw-prog { animation: none; } }
+
+/* ==== Dec 2026 audit pass ==== */
+/* Phone menu: one pill opens a sheet with every section */
+.mnav { display: none; align-items: center; gap: .5rem; margin-left: auto; padding: .55rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--fg); font: 500 .9rem/1 var(--body); cursor: pointer; }
+.mnav:hover, .mnav[aria-expanded="true"] { border-color: var(--accent); }
+.mnav i { display: grid; gap: 3px; width: 14px; }
+.mnav i::before, .mnav i::after { content: ""; display: block; height: 1.5px; background: currentColor; border-radius: 2px; transition: transform .25s; }
+.mnav[aria-expanded="true"] i::before { transform: translateY(2.25px) rotate(45deg); }
+.mnav[aria-expanded="true"] i::after { transform: translateY(-2.25px) rotate(-45deg); }
+.msheet { position: fixed; z-index: 60; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); top: calc(env(safe-area-inset-top, 0px) + 4.2rem); padding: .6rem; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 60px rgb(0 0 0 / .35); transform-origin: top right; animation: msIn .22s cubic-bezier(.2,.8,.2,1); }
+.msheet[hidden] { display: none; }
+.msheet a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 .9rem; border-radius: 12px; color: var(--fg); text-decoration: none; font: 500 1.15rem/1 var(--display); letter-spacing: -.01em; }
+.msheet a + a { border-top: 1px solid var(--line); }
+.msheet a:hover, .msheet a:focus-visible { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.msheet a small { font: 400 .75rem var(--mono); color: var(--muted); letter-spacing: .02em; }
+.msheet a.ms-go { margin-top: .5rem; border-top: 0; justify-content: center; gap: .4rem; background: var(--accent); color: #111; font-size: 1rem; }
+.msheet a.ms-go:hover { background: var(--accent); filter: brightness(1.06); }
+.mscrim { position: fixed; inset: 0; z-index: 59; background: rgb(0 0 0 / .45); animation: msFade .2s; }
+.mscrim[hidden] { display: none; }
+@keyframes msIn { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+@keyframes msFade { from { opacity: 0; } }
+@media (max-width: 640px) {
+  .nav ul { display: none !important; }
+  .mnav { display: inline-flex; }
+  .nav .wrap { gap: .6rem !important; }
+}
+@media (min-width: 641px) and (pointer: coarse) { .nav ul a { display: inline-block; padding-block: .8rem; } }
+@media (prefers-reduced-motion: reduce) { .msheet, .mscrim { animation: none; } }
+
+/* Contrast: dark ink on the orange cursor label */
+.fcursor span { color: #111; }
+
+/* Headings demoted for order keep their old look */
+.c-body h3.h4 { font-family: var(--body); font-size: 1.05rem; font-weight: 600; margin: var(--s3) 0 0; letter-spacing: 0; }
+
+/* Selected work: two featured cards and an outcome on every card that has one */
+.projects { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.projects > li { grid-column: span 2; }
+.projects > li.feat { grid-column: span 3; }
+.projects > li.feat h3 { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+.pc-img { position: relative; }
+.pc-badge { position: absolute; left: .8rem; bottom: .8rem; z-index: 2; display: inline-flex; align-items: baseline; gap: .45rem; padding: .45rem .75rem .45rem .65rem; border-radius: 999px; background: rgb(15 17 15 / .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / .12); color: #fff; font: 500 .8rem/1 var(--body); white-space: nowrap; }
+.pc-badge b { color: #ff7a45; font: 500 .95rem/1 var(--display); letter-spacing: -.01em; }
+.pc-out { font-size: .93rem; line-height: 1.45; color: var(--muted); margin-top: -.25rem; }
+.archive a.arch-case span:last-child { color: var(--accent); }
+@media (max-width: 900px) { .projects > li, .projects > li.feat { grid-column: span 3; } }
+@media (max-width: 700px) { .projects > li, .projects > li.feat { grid-column: 1 / -1; } }
+
+/* Phones: Shipped impact as a compact 2-column grid of number + title */
+@media (max-width: 560px) {
+  .impact { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .impact .imp { padding: 1.1rem 1rem; }
+  .impact .imp p { display: none; }
+  .impact .imp .k { font-size: 1.85rem; }
+  .impact .imp h3 { font-size: .95rem; line-height: 1.3; margin-top: .3rem; }
+  .impact .imp:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Case study map: section rail on the left, outcome card on the right (wide screens only) */
+.cmap, .cout { display: none; }
+@media (min-width: 1280px) {
+  body.has-map .c-body figure, body.has-map .c-body .c-row { margin-inline: calc(50% - min(50vw - 256px, 34rem)); }
+  .cmap, .cout { display: block; position: fixed; top: calc(env(safe-area-inset-top, 0px) + 7.5rem); z-index: 4; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .3s, transform .3s, visibility .3s; }
+  .cmap.on, .cout.on { opacity: 1; visibility: visible; transform: none; }
+  .cmap { left: max(24px, calc(50vw - 34rem - 232px)); width: 200px; }
+  .cout { right: max(24px, calc(50vw - 34rem - 232px)); width: 216px; padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .cmap .t, .cout .t { display: flex; justify-content: space-between; font: 500 .7rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
+  .cmap ol { list-style: none; margin: 0; padding: 0 0 0 .85rem; border-left: 1px solid var(--line); display: grid; gap: .15rem; max-height: calc(100vh - 12rem); overflow-y: auto; }
+  .cmap a { position: relative; display: block; padding: .3rem 0; font-size: .84rem; line-height: 1.35; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .cmap a:hover { color: var(--fg); }
+  .cmap a.on { color: var(--fg); font-weight: 500; }
+  .cmap a.on::before { content: ""; position: absolute; left: calc(-.85rem - 1px); top: .3rem; bottom: .3rem; width: 2px; border-radius: 2px; background: var(--accent); }
+  .cout dl { margin: 0; display: grid; gap: .75rem; }
+  .cout dt { font: 500 1.55rem/1.05 var(--display); letter-spacing: -.03em; color: var(--accent); }
+  .cout dd { margin: .15rem 0 0; font-size: .8rem; line-height: 1.35; color: var(--muted); }
+  .cout .facts dt { font: 500 .7rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .cout .facts dd { font-size: .9rem; color: var(--fg); margin-top: .3rem; }
+  .cout .nx { display: block; margin-top: 1rem; padding: .6rem .8rem; border-radius: 999px; background: var(--fg); color: var(--bg); text-align: center; text-decoration: none; font: 500 .82rem/1.2 var(--body); }
+  .cout .nx:hover { background: var(--accent); color: #111; }
+}
+@media (prefers-reduced-motion: reduce) { .cmap, .cout { transition: none; } }
+
+/* Lightbox for case study screens */
+.c-body img.zoomable { cursor: zoom-in; }
+.lbox { position: fixed; inset: 0; z-index: 80; width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); border: 0; background: rgb(8 9 8 / .92); display: grid; place-items: center; overflow: auto; cursor: zoom-out; }
+.lbox:not([open]) { display: none; }
+.lbox::backdrop { background: transparent; }
+.lbox img { max-width: min(100%, 1600px); max-height: calc(100vh - 32px); width: auto; height: auto; border-radius: 8px; }
+.lbox button { position: fixed; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .08); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -945,12 +1034,12 @@ section.kw-block { padding-block: var(--s5) 0; }
       <div class="hero-grid">
         <div>
           <div class="hero-meta">
-            <span class="label status">Sr. UI/UX Designer at Intelligent Machines</span>
+            <span class="label status">Senior UI/UX Designer at Intelligent Machines</span>
             <span class="label">Dhaka, Bangladesh</span>
           </div>
           <h1>Hi, I'm <span class="sel">Masudul<i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i><span class="tag">Product Designer</span></span><br>Haque.</h1>
         </div>
-        <div class="portrait"><img src="assets/masudul.jpg" alt="Portrait of Masudul Haque, Senior Product and UI/UX Designer" width="640" height="640" fetchpriority="high" decoding="async"></div>
+        <div class="portrait"><img src="assets/masudul.jpg" srcset="assets/masudul-400.webp 400w, assets/masudul.jpg 640w" sizes="(max-width: 640px) 130px, 200px" alt="Portrait of Masudul Haque, Senior Product and UI/UX Designer" width="640" height="640" fetchpriority="high" decoding="async"></div>
       </div>
       <p class="hero-lede">I turn messy business problems into <strong>simple flows</strong> across fintech, logistics and AI. Six years of product design, most recently scaling <a href="https://trucklagbe.com/en/home/" target="_blank" rel="noopener">Truck Lagbe</a> for 40K+ daily users. Now a Senior UI/UX Designer at <a href="https://intelmachines.ai" target="_blank" rel="noopener">Intelligent Machines</a>, designing for <strong><a href="https://www.bkash.com/en" target="_blank" rel="noopener">bKash</a></strong>.</p>
       <div class="cta">
@@ -966,7 +1055,7 @@ section.kw-block { padding-block: var(--s5) 0; }
       <div class="fig"><b>6 yrs</b><span>Designing B2B, B2C and SaaS</span></div>
       <div class="fig"><b>40K+</b><span>Daily users at Truck Lagbe</span></div>
       <div class="fig"><b>20K+</b><span>Home-shifting requests</span></div>
-      <div class="fig"><b>৳1.2 Cr</b><span>Annual savings from promo control</span></div>
+      <div class="fig"><b>+70%</b><span>Lift in booking conversion</span></div>
     </div>
   </div>
 
@@ -975,35 +1064,45 @@ section.kw-block { padding-block: var(--s5) 0; }
   <section class="block" id="work">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Projects</h2>
-        <p>Nine case studies, from product strategy to shipped screens. Open any project for the full story.</p>
+        <h2>Selected work</h2>
+        <p>Eight case studies, from product strategy to shipped screens. The two up top are the ones to read first.</p>
       </div>
       <ul class="projects">
-        <li><a href="/work/whitelabel/">
-          <div class="pc-img"><img src="assets/p/whitelabel/057d4905.webp" srcset="assets/p/whitelabel/057d4905-800.webp 800w, assets/p/whitelabel/057d4905.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="800" alt="Designing a White Label Competitor for Ride Sharing Platforms" loading="lazy" decoding="async"></div>
-          <div class="pc-meta"><span class="label">Techtsy · 2021</span><span class="pc-go" aria-hidden="true">↗</span></div>
-          <h3>Designing a White Label Competitor for Ride Sharing Platforms</h3>
-          <div class="chips"><span class="chip">Strategy</span><span class="chip">Web App Design</span><span class="chip">Website Design</span></div></a></li>
-        <li><a href="/work/website/">
-          <div class="pc-img"><img src="assets/p/website/6ffacd8e.webp" srcset="assets/p/website/6ffacd8e-800.webp 800w, assets/p/website/6ffacd8e.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="910" alt="How I Revamp the Truck Lagbe Website" loading="lazy" decoding="async"></div>
+        <li class="feat"><a href="/work/website/">
+          <div class="pc-img"><img src="assets/p/website/6ffacd8e.webp" srcset="assets/p/website/6ffacd8e-800.webp 800w, assets/p/website/6ffacd8e.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="910" alt="How I Revamp the Truck Lagbe Website" loading="lazy" decoding="async"><span class="pc-badge"><b>+70%</b>booking conversion</span></div>
           <div class="pc-meta"><span class="label">Truck Lagbe · 2023</span><span class="pc-go" aria-hidden="true">↗</span></div>
           <h3>How I Revamp the Truck Lagbe Website</h3>
+          <p class="pc-out">+55% monthly traffic and +70% booking conversion.</p>
           <div class="chips"><span class="chip">Product Design</span><span class="chip">Website Design</span></div></a></li>
-        <li><a href="/work/pitchdeck/">
-          <div class="pc-img"><img src="assets/p/pitchdeck/5ea2729a.webp" srcset="assets/p/pitchdeck/5ea2729a-800.webp 800w, assets/p/pitchdeck/5ea2729a.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="900" alt="My Pitch Deck for Truck Lagbe’s Truck Hiring Web Platform" loading="lazy" decoding="async"></div>
-          <div class="pc-meta"><span class="label">Truck Lagbe · 2023</span><span class="pc-go" aria-hidden="true">↗</span></div>
-          <h3>My Pitch Deck for Truck Lagbe’s Truck Hiring Web Platform</h3>
-          <div class="chips"><span class="chip">Product Design</span><span class="chip">Web App Design</span></div></a></li>
-        <li><a href="/work/bidding/">
-          <div class="pc-img"><img src="assets/p/bidding/7f90be4e.webp" srcset="assets/p/bidding/7f90be4e-800.webp 800w, assets/p/bidding/7f90be4e.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="850" alt="A Bidding Strategy and Tiny Tweaks Transformed Truck Hiring Prices" loading="lazy" decoding="async"></div>
-          <div class="pc-meta"><span class="label">Truck Lagbe · 2023</span><span class="pc-go" aria-hidden="true">↗</span></div>
-          <h3>A Bidding Strategy and Tiny Tweaks Transformed Truck Hiring Prices</h3>
-          <div class="chips"><span class="chip">Strategy</span></div></a></li>
-        <li><a href="/work/payment/">
-          <div class="pc-img"><img src="assets/p/payment/3a070b94.webp" srcset="assets/p/payment/3a070b94-800.webp 800w, assets/p/payment/3a070b94.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="900" alt="Transforming Self-Payment Distribution: Sending Money with Just Three Taps" loading="lazy" decoding="async"></div>
+        <li class="feat"><a href="/work/payment/">
+          <div class="pc-img"><img src="assets/p/payment/3a070b94.webp" srcset="assets/p/payment/3a070b94-800.webp 800w, assets/p/payment/3a070b94.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="900" alt="Transforming Self-Payment Distribution: Sending Money with Just Three Taps" loading="lazy" decoding="async"><span class="pc-badge"><b>+45%</b>app engagement</span></div>
           <div class="pc-meta"><span class="label">Truck Lagbe · 2023</span><span class="pc-go" aria-hidden="true">↗</span></div>
           <h3>Transforming Self-Payment Distribution: Sending Money with Just Three Taps</h3>
+          <p class="pc-out">Owners withdraw earnings in three taps, in under a minute.</p>
           <div class="chips"><span class="chip">Product Design</span><span class="chip">App Design</span></div></a></li>
+        <li><a href="/work/bidding/">
+          <div class="pc-img"><img src="assets/p/bidding/7f90be4e.webp" srcset="assets/p/bidding/7f90be4e-800.webp 800w, assets/p/bidding/7f90be4e.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="850" alt="A Bidding Strategy and Tiny Tweaks Transformed Truck Hiring Prices" loading="lazy" decoding="async"><span class="pc-badge"><b>−47%</b>care calls</span></div>
+          <div class="pc-meta"><span class="label">Truck Lagbe · 2023</span><span class="pc-go" aria-hidden="true">↗</span></div>
+          <h3>A Bidding Strategy and Tiny Tweaks Transformed Truck Hiring Prices</h3>
+          <p class="pc-out">Fewer support calls and 10% more truck hiring requests.</p>
+          <div class="chips"><span class="chip">Strategy</span></div></a></li>
+        <li><a href="/work/incident/">
+          <div class="pc-img"><img src="assets/p/incident/830fb276.webp" srcset="assets/p/incident/830fb276-800.webp 800w, assets/p/incident/830fb276.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="1078" alt="AI-Driven Incident Automation B2B SaaS Platform" loading="lazy" decoding="async"><span class="pc-badge"><b>AI</b>B2B SaaS</span></div>
+          <div class="pc-meta"><span class="label">Safurah · 2024</span><span class="pc-go" aria-hidden="true">↗</span></div>
+          <h3>AI-Driven Incident Automation B2B SaaS Platform</h3>
+          <p class="pc-out">Automating API incident alerts and the work that follows.</p>
+          <div class="chips"><span class="chip">Web App Design</span><span class="chip">SaaS</span></div></a></li>
+        <li><a href="/work/whitelabel/">
+          <div class="pc-img"><img src="assets/p/whitelabel/057d4905.webp" srcset="assets/p/whitelabel/057d4905-800.webp 800w, assets/p/whitelabel/057d4905.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="800" alt="Designing a White Label Competitor for Ride Sharing Platforms" loading="lazy" decoding="async"><span class="pc-badge"><b>~$35K</b>in sales</span></div>
+          <div class="pc-meta"><span class="label">Techtsy · 2021</span><span class="pc-go" aria-hidden="true">↗</span></div>
+          <h3>Designing a White Label Competitor for Ride Sharing Platforms</h3>
+          <p class="pc-out">Research-led product that led to three more projects.</p>
+          <div class="chips"><span class="chip">Strategy</span><span class="chip">Web App Design</span><span class="chip">Website Design</span></div></a></li>
+        <li><a href="/work/doorprofit/">
+          <div class="pc-img"><img src="assets/p/doorprofit/5506166b.webp" srcset="assets/p/doorprofit/5506166b-800.webp 800w, assets/p/doorprofit/5506166b.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="2512" alt="Revamp a Property Investment Website" loading="lazy" decoding="async"></div>
+          <div class="pc-meta"><span class="label">DoorProfit · 2024</span><span class="pc-go" aria-hidden="true">↗</span></div>
+          <h3>Revamp a Property Investment Website</h3>
+          <div class="chips"><span class="chip">UI + UX</span><span class="chip">Website Design</span></div></a></li>
         <li><a href="/work/quotient/">
           <div class="pc-img"><img src="assets/p/quotient/6d57a141.webp" srcset="assets/p/quotient/6d57a141-800.webp 800w, assets/p/quotient/6d57a141.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1440" height="1080" alt="Stocks Trading Mobile App" loading="lazy" decoding="async"></div>
           <div class="pc-meta"><span class="label">Quotient · 2023</span><span class="pc-go" aria-hidden="true">↗</span></div>
@@ -1014,16 +1113,6 @@ section.kw-block { padding-block: var(--s5) 0; }
           <div class="pc-meta"><span class="label">Enterprise tooling · 2023</span><span class="pc-go" aria-hidden="true">↗</span></div>
           <h3>RCA UI Modernization Project</h3>
           <div class="chips"><span class="chip">Product Design</span><span class="chip">Web App Design</span><span class="chip">Strategy</span></div></a></li>
-        <li><a href="/work/incident/">
-          <div class="pc-img"><img src="assets/p/incident/830fb276.webp" srcset="assets/p/incident/830fb276-800.webp 800w, assets/p/incident/830fb276.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="1078" alt="AI-Driven Incident Automation B2B SaaS Platform" loading="lazy" decoding="async"></div>
-          <div class="pc-meta"><span class="label">Safurah · 2024</span><span class="pc-go" aria-hidden="true">↗</span></div>
-          <h3>AI-Driven Incident Automation B2B SaaS Platform</h3>
-          <div class="chips"><span class="chip">Web App Design</span><span class="chip">SaaS</span></div></a></li>
-        <li><a href="/work/doorprofit/">
-          <div class="pc-img"><img src="assets/p/doorprofit/5506166b.webp" srcset="assets/p/doorprofit/5506166b-800.webp 800w, assets/p/doorprofit/5506166b.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="2512" alt="Revamp a Property Investment Website" loading="lazy" decoding="async"></div>
-          <div class="pc-meta"><span class="label">DoorProfit · 2024</span><span class="pc-go" aria-hidden="true">↗</span></div>
-          <h3>Revamp a Property Investment Website</h3>
-          <div class="chips"><span class="chip">UI + UX</span><span class="chip">Website Design</span></div></a></li>
       </ul>
     </div>
   </section>
@@ -1373,6 +1462,7 @@ section.kw-block { padding-block: var(--s5) 0; }
         <p>Apps, websites and explorations from earlier years.</p>
       </div>
       <div class="archive">
+        <a class="arch-case" href="/work/pitchdeck/"><span>Truck Lagbe pitch deck</span><span>Case study →</span></a>
         <a href="https://www.behance.net/gallery/171585569/Website-Redesign-%28For-a-sofware-company%29" target="_blank" rel="noopener"><span>Software company website</span><span>Behance ↗</span></a>
         <a href="https://www.behance.net/gallery/107223589/A-Complete-E-commerce-Website-UIUX-Solutions" target="_blank" rel="noopener"><span>E-commerce website UI/UX</span><span>Behance ↗</span></a>
         <a href="https://www.behance.net/gallery/107135053/Clickcrab-E-commerce-App" target="_blank" rel="noopener"><span>Clickcrab e-commerce app</span><span>Behance ↗</span></a>
@@ -1940,6 +2030,106 @@ document.querySelectorAll('.kc').forEach(function (c) {
     new IntersectionObserver(function (es) { if (running()) left -= Date.now() - started; visible = es[0].isIntersecting; sync(); }, { threshold: .4 }).observe(root);
   } else visible = true;
   setPaused(userPaused);
+})();
+</script>
+
+<script>
+/* ==== Dec 2026 audit pass ==== */
+/* Phone menu */
+(function () {
+  var wrap = document.querySelector('.nav .wrap'), ul = wrap && wrap.querySelector('ul');
+  if (!ul) return;
+  var meta = { Work: '08', Experience: '6 yrs', Articles: '03', Resume: 'PDF', Contact: 'Say hello' };
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'mnav'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'msheet');
+  btn.innerHTML = '<i aria-hidden="true"></i>Menu';
+  wrap.insertBefore(btn, wrap.querySelector('.theme-tg'));
+  var scrim = document.createElement('div'); scrim.className = 'mscrim'; scrim.hidden = true;
+  var sheet = document.createElement('nav'); sheet.id = 'msheet'; sheet.className = 'msheet'; sheet.hidden = true; sheet.setAttribute('aria-label', 'Menu');
+  sheet.innerHTML = [].map.call(ul.querySelectorAll('a'), function (a) {
+    var t = a.textContent.trim();
+    return '<a href="' + a.getAttribute('href') + '">' + t + (meta[t] ? '<small>' + meta[t] + '</small>' : '') + '</a>';
+  }).join('') + '<a class="ms-go" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>';
+  document.body.appendChild(scrim); document.body.appendChild(sheet);
+  function set(open) {
+    sheet.hidden = scrim.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+    if (open) { var f = sheet.querySelector('a'); f && f.focus({ preventScroll: true }); }
+  }
+  btn.addEventListener('click', function () { set(sheet.hidden); });
+  scrim.addEventListener('click', function () { set(false); });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { set(false); btn.focus(); } });
+  matchMedia('(min-width: 641px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+})();
+
+/* Case study map: section rail + outcome card */
+(function () {
+  var art = document.querySelector('article.case:not(.post-v)'), body = art && art.querySelector('.c-body');
+  if (!body) return;
+  var hs = [].filter.call(body.querySelectorAll('h2'), function (h) { return !h.classList.contains('sol') && h.textContent.trim(); });
+  if (hs.length < 3) return;
+  var slug = (art.getAttribute('data-case') || 'c').replace(/^p-/, '');
+  var used = {};
+  hs.forEach(function (h, i) {
+    if (!h.id) { var id = slug + '-' + h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); if (used[id]) id += '-' + i; used[id] = 1; h.id = id; }
+  });
+  var words = (body.textContent || '').trim().split(/\s+/).length, mins = Math.max(1, Math.round(words / 220));
+  var map = document.createElement('nav'); map.className = 'cmap'; map.setAttribute('aria-label', 'On this page');
+  map.innerHTML = '<div class="t"><span>On this page</span><span>' + mins + ' min</span></div><ol>' +
+    hs.map(function (h) { return '<li><a href="#' + h.id + '">' + h.textContent.trim() + '</a></li>'; }).join('') + '</ol>';
+  var out = document.createElement('aside'); out.className = 'cout'; out.setAttribute('aria-label', 'Project summary');
+  var wins = art.querySelectorAll('.c-wins li'), html;
+  if (wins.length) {
+    html = '<div class="t"><span>Outcome</span></div><dl>' + [].map.call(wins, function (li) {
+      return '<div><dt>' + li.querySelector('b').textContent + '</dt><dd>' + li.querySelector('span').textContent + '</dd></div>';
+    }).join('') + '</dl>';
+  } else {
+    html = '<div class="t"><span>Project</span></div><dl class="facts">' + [].map.call(art.querySelectorAll('.c-facts > div'), function (d) {
+      var dt = d.querySelector('dt'), dd = d.querySelector('dd');
+      return /client|role|year/i.test(dt.textContent) ? '<div><dt>' + dt.textContent + '</dt><dd>' + dd.textContent + '</dd></div>' : '';
+    }).join('') + '</dl>';
+  }
+  var nx = art.querySelectorAll('.c-next a'); nx = nx[nx.length - 1];
+  if (nx) html += '<a class="nx" href="' + nx.getAttribute('href') + '">Next: ' + nx.querySelector('b').textContent + ' →</a>';
+  out.innerHTML = html;
+  document.body.appendChild(map); document.body.appendChild(out); document.body.classList.add('has-map');
+  var links = map.querySelectorAll('a'), ticking = false;
+  map.addEventListener('click', function (e) {
+    var a = e.target.closest('a'); if (!a) return;
+    var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+    e.preventDefault();
+    var y = t.getBoundingClientRect().top + scrollY - 96;
+    scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', location.pathname + '#' + t.id);
+  });
+  function update() {
+    ticking = false;
+    var r = body.getBoundingClientRect(), vh = innerHeight;
+    var show = r.top < vh * .45 && r.bottom > vh * .55;
+    map.classList.toggle('on', show); out.classList.toggle('on', show);
+    var cur = 0; hs.forEach(function (h, i) { if (h.getBoundingClientRect().top < vh * .35) cur = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update); update();
+})();
+
+/* Lightbox: click a case study screen to see it full size */
+(function () {
+  var imgs = document.querySelectorAll('.c-body img');
+  if (!imgs.length || !window.HTMLDialogElement) return;
+  var d = document.createElement('dialog'); d.className = 'lbox'; d.setAttribute('aria-label', 'Image, full size');
+  d.innerHTML = '<img alt=""><button type="button" aria-label="Close">×</button>';
+  document.body.appendChild(d);
+  var big = d.querySelector('img');
+  d.addEventListener('click', function () { d.close(); });
+  imgs.forEach(function (img) {
+    if (img.closest('a')) return;
+    img.classList.add('zoomable'); img.tabIndex = 0; img.setAttribute('role', 'button');
+    function open() { var ss = img.getAttribute('srcset'); big.src = ss ? ss.split(',').pop().trim().split(' ')[0] : (img.currentSrc || img.src); big.alt = img.alt; d.showModal(); }
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
 })();
 </script>
 

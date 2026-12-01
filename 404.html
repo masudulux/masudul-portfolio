@@ -10,9 +10,10 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
+<script>(function(){var t='dark';try{t=localStorage.getItem('theme')||'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
 <style>
 :root{--bg:#0f110f;--surface:#171a17;--fg:#ecefe9;--muted:#9aa096;--line:#2a2e29;--accent:#ff7a45;--select:#5b8cff}
-@media (prefers-color-scheme: light){:root{--bg:#f5f6f4;--surface:#fff;--fg:#141613;--muted:#62675f;--line:#dfe2dc;--accent:#f25a1d;--select:#2f6bff}}
+:root[data-theme="light"]{--bg:#f5f6f4;--surface:#fff;--fg:#141613;--muted:#62675f;--line:#dfe2dc;--accent:#f25a1d;--select:#2f6bff}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--fg);font:400 16px/1.6 Geist,system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px}

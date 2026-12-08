@@ -1023,6 +1023,37 @@ section.kw-block { padding-block: var(--s5) 0; }
 .marquee-track span:nth-child(10)::after { display: none; }
 @media (max-width: 640px) { .marquee span { font-size: .95rem; padding-inline: .55rem; gap: 1.1rem; } }
 </style>
+<link rel="alternate" type="application/rss+xml" title="Masudul Haque · Articles" href="https://hellomasudul.com/feed.xml">
+
+<style>
+/* ==== Dec 2026 AI-era pass ==== */
+.c-follow { margin-top: var(--s4); display: flex; justify-content: space-between; align-items: center; gap: var(--s3); flex-wrap: wrap; padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.c-follow h2 { font-family: var(--display); font-weight: 500; font-size: clamp(1.15rem, 2vw, 1.45rem); letter-spacing: -.02em; line-height: 1.2; margin: .35rem 0 0; max-width: 26rem; }
+.c-follow .label { color: var(--accent); }
+.f-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.f-btn { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem .95rem; border: 1px solid var(--line); border-radius: 99px; background: var(--bg); font: 500 .85rem var(--body); color: inherit; text-decoration: none; transition: border-color .15s, color .15s; }
+.f-btn:hover { border-color: var(--accent); color: var(--accent); }
+.f-btn svg { width: 16px; height: 16px; flex: none; }
+.home-follow { margin-top: var(--s3); }
+.ai-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; counter-reset: ai; }
+.ai-steps li { background: var(--surface); padding: var(--s3); display: flex; flex-direction: column; gap: .6rem; }
+.ai-steps .label { color: var(--accent); }
+.ai-steps h3 { font-size: 1.3rem; }
+.ai-steps p { color: var(--muted); font-size: .93rem; line-height: 1.5; }
+.ai-tools { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: auto; padding-top: .4rem; }
+.ai-tools span { font: 500 .72rem var(--mono); padding: .22rem .5rem; border: 1px solid var(--line); border-radius: 99px; color: var(--fg); }
+.ai-note { margin-top: var(--s3); display: flex; justify-content: space-between; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.ai-note p { font-family: var(--display); font-size: clamp(1.1rem, 2vw, 1.35rem); letter-spacing: -.01em; max-width: 34rem; }
+.ai-note a { font: 500 .85rem var(--mono); color: var(--accent); text-decoration: none; }
+.ai-note a:hover { text-decoration: underline; }
+@media (max-width: 900px) { .ai-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .ai-steps { grid-template-columns: 1fr; }
+  .ai-steps li { padding: var(--s2) var(--s3); }
+  .c-follow { padding: var(--s3); }
+  .f-btn { padding: .55rem .8rem; font-size: .8rem; }
+}
+</style>
 </head>
 <body>
 
@@ -1166,6 +1197,25 @@ section.kw-block { padding-block: var(--s5) 0; }
         <div class="imp"><span class="k">72%</span><h3>Ratings &amp; feedback</h3><p>A rating and feedback experience that reached 72% user adoption.</p></div>
         <div class="imp"><span class="k">500+</span><h3>BRTC trucks digitized</h3><p>A truck category and automated payment journey that brought public BRTC trucks online.</p></div>
         <div class="imp"><span class="k">45h</span><h3>Design systems</h3><p>Built and maintained scalable design systems that save 45+ hours of design-to-dev work every week.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ai" aria-labelledby="ai-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="ai-title">How I design with AI</h2>
+        <p>AI makes the making faster. Deciding what to build, and why, is still the job.</p>
+      </div>
+      <ol class="ai-steps">
+        <li><span class="label">01 · Understand</span><h3>Find the real problem</h3><p>I turn interview notes, support tickets and competitor scans into themes with AI, then check every theme against the raw data before it shapes a decision.</p><div class="ai-tools"><span>Claude</span><span>Perplexity</span><span>FigJam</span></div></li>
+        <li><span class="label">02 · Explore</span><h3>Design wide, then narrow</h3><p>Flows and UI stay in Figma. AI helps me stress-test copy, edge cases and empty states early, so reviews focus on the hard trade-offs.</p><div class="ai-tools"><span>Figma</span><span>Claude</span></div></li>
+        <li><span class="label">03 · Prototype</span><h3>Make it real, fast</h3><p>Key flows become working coded prototypes, so users, PMs and engineers react to something they can click, not a static frame.</p><div class="ai-tools"><span>v0</span><span>Lovable</span><span>Codex</span></div></li>
+        <li><span class="label">04 · Ship</span><h3>Hand off without gaps</h3><p>I draft specs, handoff notes and QA checklists with AI and review every line, so engineering gets one clear source of truth.</p><div class="ai-tools"><span>Claude &amp; Cowork</span><span>Notion</span><span>Jira</span></div></li>
+      </ol>
+      <div class="ai-note">
+        <p>Faster tools don't ship products. Clear problems, tight loops and good hand-offs do.</p>
+        <a href="/articles/ai-product-delivery/">Read: why AI speeds up coding, not delivery →</a>
       </div>
     </div>
   </section>
@@ -1479,6 +1529,7 @@ section.kw-block { padding-block: var(--s5) 0; }
           </div>
         </li>
       </ul>
+      <div class="c-follow home-follow"><div><span class="label">Follow along</span><h2>Get new posts on product design and AI.</h2></div><div class="f-links"><a class="f-btn" href="https://www.linkedin.com/in/masudulnsu/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>Follow on LinkedIn</a><a class="f-btn" href="https://medium.com/@masudul.ux" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.9"/><ellipse cx="17.6" cy="12" rx="3.4" ry="6.5"/><ellipse cx="22.6" cy="12" rx="1.2" ry="5.8"/></svg>Follow on Medium</a><a class="f-btn" href="/feed.xml"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>RSS</a></div></div>
     </div>
   </section>
 

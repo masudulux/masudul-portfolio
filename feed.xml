@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Masudul Haque · Articles</title>
+<link>https://hellomasudul.com/#articles</link>
+<atom:link href="https://hellomasudul.com/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Writing on product design, AI and shipping real products by Masudul Haque, Senior Product &amp; UI/UX Designer.</description>
+<language>en</language>
+<lastBuildDate>Sun, 06 Dec 2026 09:00:00 +0600</lastBuildDate>
+<item>
+<title>Why AI Makes Coding 10× Faster, But Not Product Delivery</title>
+<link>https://hellomasudul.com/articles/ai-product-delivery/</link>
+<guid isPermaLink="true">https://hellomasudul.com/articles/ai-product-delivery/</guid>
+<pubDate>Sun, 06 Dec 2026 09:00:00 +0600</pubDate>
+<description>AI tools like Cursor, Copilot, Claude and Figma AI can speed up design and development 10×. Teams still don’t ship 10× faster. Amdahl’s Law explains why.</description>
+</item>
+<item>
+<title>Price Gets the First Booking. Quality Gets the Second One.</title>
+<link>https://hellomasudul.com/articles/booking-quality/</link>
+<guid isPermaLink="true">https://hellomasudul.com/articles/booking-quality/</guid>
+<pubDate>Tue, 01 Dec 2026 09:00:00 +0600</pubDate>
+<description>What a group of angry truck owners taught me about designing a two-sided marketplace. Their math made sense for one trip. It was just incomplete.</description>
+</item>
+<item>
+<title>White Space Isn’t Empty Space. It’s Your Loudest Design Tool.</title>
+<link>https://hellomasudul.com/articles/white-space/</link>
+<guid isPermaLink="true">https://hellomasudul.com/articles/white-space/</guid>
+<pubDate>Tue, 03 Nov 2026 09:00:00 +0600</pubDate>
+<description>Almost every new designer makes the same mistake. They look at a screen, see an empty area, and feel like they&#x27;re wasting it. So they add something: another button, another icon, another banner. Just to fill the gap. I&#x27;ve done this too. It&#x27;s natural. But it&#x27;s backwards.</description>
+</item>
+<item>
+<title>Why Product Designers and Product Managers Need Each Other</title>
+<link>https://hellomasudul.com/articles/designers-and-pms/</link>
+<guid isPermaLink="true">https://hellomasudul.com/articles/designers-and-pms/</guid>
+<pubDate>Sun, 29 Sep 2024 09:00:00 +0600</pubDate>
+<description>As a Senior Product Designer at Truck Lagbe, I’ve had the pleasure of working with amazing product managers. Together, we’ve built products that solve real problems, and none of it would have been possible without close collaboration with our product managers.</description>
+</item>
+</channel>
+</rss>

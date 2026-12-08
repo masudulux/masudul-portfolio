@@ -1,0 +1,40 @@
+# Masudul Haque
+
+> Senior Product & UI/UX Designer based in Dhaka, Bangladesh (GMT+6), with 6 years designing B2B, B2C and SaaS products across fintech, logistics and AI. Currently Senior UI/UX Designer at Intelligent Machines, working with bKash (Bangladesh's largest mobile financial service). Previously Senior Product Designer at Truck Lagbe, where he led design for a platform with 40K+ daily users.
+
+Also known as Md. Masudul Haque or Masud. Works in Figma and uses AI tools (Claude, v0, Lovable, Codex, Perplexity) across research, prototyping and handoff. Contact: masudul.ux@gmail.com · LinkedIn: https://www.linkedin.com/in/masudulnsu/
+
+## Highlights
+
+- Truck Lagbe website and truck-hiring redesign: +55% monthly traffic, +70% booking conversion
+- Home Shifting, Bangladesh's first fully digital home-moving service: 20,000+ requests after launch
+- Vendor payment cycle cut from 4 days to 1; promo control saving 1.20 crore BDT a year
+- Enterprise vendor management SaaS that opened a multi-million B2B revenue stream
+- Design systems saving 45+ hours of design-to-dev work every week
+- Employee of the Quarter at Truck Lagbe, Q3 2022 and Q1 2023
+
+## Case studies
+
+- [Designing a White Label Competitor for Ride Sharing Platforms](https://hellomasudul.com/work/whitelabel/): white-label rider app for taxi companies in Malaysia, the UAE and the Gulf; research with 19 riders and drivers, about $35,000 in sales
+- [A Bidding Strategy and Tiny Tweaks Transformed Truck Hiring Prices](https://hellomasudul.com/work/bidding/): customer-care calls fell 47%, hiring requests rose 10%
+- [Transforming Self-Payment Distribution](https://hellomasudul.com/work/payment/): truck owners withdraw earnings to bKash or Nagad in three taps; app engagement rose 45%
+- [How I Revamp the Truck Lagbe Website](https://hellomasudul.com/work/website/): ground-up redesign with a built-in truck-hiring flow; monthly traffic +55%
+- [AI-Driven Incident Automation B2B SaaS Platform](https://hellomasudul.com/work/incident/): API incident management with real-time alerts and response workflows
+- [RCA UI Modernization Project](https://hellomasudul.com/work/rca/): modernizing a root-cause-analysis tool
+- [Stocks Trading Mobile App](https://hellomasudul.com/work/quotient/): calm, clear mobile trading for everyday investors
+- [Revamp a Property Investment Website](https://hellomasudul.com/work/doorprofit/): easier comparison of listings and returns
+- [Pitch Deck for Truck Lagbe's Truck Hiring Web Platform](https://hellomasudul.com/work/pitchdeck/)
+
+## Articles
+
+- [Why AI Makes Coding 10× Faster, But Not Product Delivery](https://hellomasudul.com/articles/ai-product-delivery/) (Dec 2026)
+- [Price Gets the First Booking. Quality Gets the Second One.](https://hellomasudul.com/articles/booking-quality/) (Dec 2026)
+- [White Space Isn't Empty Space. It's Your Loudest Design Tool.](https://hellomasudul.com/articles/white-space/) (Nov 2026)
+- [Why Product Designers and Product Managers Need Each Other](https://hellomasudul.com/articles/designers-and-pms/) (Sep 2024)
+
+## More
+
+- [Resume](https://hellomasudul.com/resume/)
+- [Home page with experience and recommendations](https://hellomasudul.com/)
+- [Articles RSS feed](https://hellomasudul.com/feed.xml)
+- Behance: https://www.behance.net/masudulhaque1 · Dribbble: https://dribbble.com/masudulhaque · Medium: https://medium.com/@masudul.ux

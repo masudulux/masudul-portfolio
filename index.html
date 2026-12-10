@@ -1016,12 +1016,6 @@ section.kw-block { padding-block: var(--s5) 0; }
 @media (min-width: 761px) { .c-body .c-wins-lg:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1280px) { body.has-map .c-tldr { margin-inline: calc(50% - min(50vw - 256px, 34rem)); } }
 @media (max-width: 760px) { .c-tldr { grid-template-columns: 1fr; margin-inline: 0; } .c-tldr > div + div { border-left: 0; border-top: 1px solid var(--line); } }
-/* Skills strip under the hero: static and wrapped instead of scrolling */
-.marquee { overflow: visible; -webkit-mask-image: none; mask-image: none; }
-.marquee-track { animation: none !important; width: auto; flex-wrap: wrap; justify-content: center; row-gap: .5rem; transform: none !important; }
-.marquee-track span:nth-child(n+11) { display: none; }
-.marquee-track span:nth-child(10)::after { display: none; }
-@media (max-width: 640px) { .marquee span { font-size: .95rem; padding-inline: .55rem; gap: 1.1rem; } }
 </style>
 <link rel="alternate" type="application/rss+xml" title="Masudul Haque · Articles" href="https://hellomasudul.com/feed.xml">
 
@@ -1897,7 +1891,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
   });
 
   // 3. Marquee that speeds up and leans with scroll velocity.
-  var track = null; // the skills strip is static since Dec 2026
+  var track = document.querySelector('.marquee-track');
   if (track) {
     var x = 0, vel = 0, lastY = scrollY, half = 0;
     var measure = function () { half = track.scrollWidth / 2; };

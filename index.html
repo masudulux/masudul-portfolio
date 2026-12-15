@@ -1069,6 +1069,12 @@ section.kw-block { padding-block: var(--s5) 0; }
 .projects a:hover .pc-lockimg .pl-ic { transform: translateY(-3px) rotate(-6deg); }
 .pc-nda .pc-go { font-size: .85rem; }
 </style>
+<style>
+/* ==== Work grid: every card image stays 16:9, even before JS runs or for tall screenshots ==== */
+.projects .pc-img { flex: none; min-height: 0; }
+.projects .pc-meta { min-height: 1.6rem; }
+.projects .pc-img > img, .projects .pc-clip > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>
 </head>
 <body>
 
@@ -1986,7 +1992,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
   // 8. Project cards get Figma selection handles and a live W × H badge.
   document.querySelectorAll('.projects .pc-img').forEach(function (box) {
     var img = box.querySelector('img'), clip = document.createElement('div');
-    clip.className = 'pc-clip'; box.insertBefore(clip, img); clip.appendChild(img);
+    if (img) { clip.className = 'pc-clip'; box.insertBefore(clip, img); clip.appendChild(img); }
     for (var k = 0; k < 4; k++) { var h = document.createElement('i'); h.className = 'hd'; box.appendChild(h); }
     var b = document.createElement('span'); b.className = 'pc-size'; box.appendChild(b);
     box.addEventListener('mouseenter', function () { b.textContent = Math.round(box.offsetWidth) + ' × ' + Math.round(box.offsetHeight); });

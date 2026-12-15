@@ -1,11 +1,11 @@
-// Password gate for the private (NDA) Dexter case study at /work/dexter/.
+// Password gate for the private (NDA) case study at /work/private/.
 // The page and its images are not in this repository; they are uploaded with each
 // Cloudflare Pages deploy (see tools/deploy.sh). The password lives only in the
-// Pages project's secret DEXTER_PASSWORD. Changing it signs everyone out.
+// Pages project's secret PRIVATE_CASE_PASSWORD. Changing it signs everyone out.
 
 const COOKIE = 'dx_pass';
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
-const BASE = '/work/dexter/';
+const BASE = '/work/private/';
 
 async function sign(secret, msg) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -81,7 +81,7 @@ button:hover{background:var(--accent);color:#fff}
     <div class="f"><input id="pw" name="password" type="password" autocomplete="current-password" required autofocus${error ? ' aria-invalid="true" aria-describedby="e"' : ''}><button type="submit">Unlock</button></div>
     ${error ? '<p class="err" id="e" role="alert">That password didn\'t work. Check it and try again.</p>' : ''}
   </form>
-  <div class="foot"><a href="/">← Back to portfolio</a><a href="mailto:masudul.ux@gmail.com?subject=Password%20for%20the%20Dexter%20case%20study">Ask for access</a></div>
+  <div class="foot"><a href="/">← Back to portfolio</a><a href="mailto:masudul.ux@gmail.com?subject=Access%20to%20your%20private%20case%20study">Ask for access</a></div>
 </main>
 </body>
 </html>`;
@@ -89,10 +89,10 @@ button:hover{background:var(--accent);color:#fff}
 }
 
 export async function onRequest({ request, env, next }) {
-  const secret = env.DEXTER_PASSWORD;
+  const secret = env.PRIVATE_CASE_PASSWORD;
   if (!secret) return new Response('This page is not available right now.', { status: 503, headers: PRIVATE });
   const url = new URL(request.url);
-  const token = await sign(secret, 'dexter-case-v1');
+  const token = await sign(secret, 'private-case-v1');
 
   if (url.pathname === BASE + 'unlock') {
     if (request.method !== 'POST') return Response.redirect(url.origin + BASE, 303);

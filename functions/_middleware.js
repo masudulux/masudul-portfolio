@@ -77,7 +77,7 @@ button:hover{background:var(--accent);color:#fff}
   <div class="lk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
   <span class="label">Private case study · NDA</span>
   <h1>This project is under NDA</h1>
-  <p>It's shared with hiring teams on request. Enter the password Masudul sent you to read it.</p>
+  <p>It's Private. Enter the password Masudul sent you to read it.</p>
   <form method="post" action="${BASE}unlock">
     <label for="pw">Password</label>
     <div class="f"><input id="pw" name="password" type="password" autocomplete="current-password" required autofocus${error ? ' aria-invalid="true" aria-describedby="e"' : ''}><button type="submit">Unlock</button></div>

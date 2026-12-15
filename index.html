@@ -1058,6 +1058,17 @@ section.kw-block { padding-block: var(--s5) 0; }
 #craft .tools li{padding:6px 12px 6px 6px;font-size:.85rem}
 #craft .tools li i{width:24px;height:24px}
 </style>
+<style>
+/* ==== Private (NDA) case card ==== */
+.pc-lockimg { display: grid; place-content: center; justify-items: center; gap: 4px; text-align: center; background:
+  radial-gradient(70% 80% at 20% 15%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+  repeating-linear-gradient(135deg, color-mix(in srgb, var(--fg) 5%, transparent) 0 1px, transparent 1px 12px), var(--surface); }
+.pc-lockimg .pl-ic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); margin-bottom: 8px; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.pc-lockimg .pl-t { font-family: var(--display); font-weight: 500; font-size: 1.25rem; letter-spacing: -.01em; }
+.pc-lockimg .pl-s { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.projects a:hover .pc-lockimg .pl-ic { transform: translateY(-3px) rotate(-6deg); }
+.pc-nda .pc-go { font-size: .85rem; }
+</style>
 </head>
 <body>
 
@@ -1118,7 +1129,7 @@ section.kw-block { padding-block: var(--s5) 0; }
     <div class="wrap">
       <div class="sec-head">
         <h2>Selected work</h2>
-        <p>Eight case studies, from product strategy to shipped screens. The two up top are the ones to read first.</p>
+        <p>Eight case studies plus one under NDA, from product strategy to shipped screens. The two up top are the ones to read first.</p>
       </div>
       <ul class="projects">
         <li class="feat"><a href="/work/website/">
@@ -1133,6 +1144,12 @@ section.kw-block { padding-block: var(--s5) 0; }
           <h3>Transforming Self-Payment Distribution: Sending Money with Just Three Taps</h3>
           <p class="pc-out">Owners withdraw earnings in three taps, in under a minute.</p>
           <div class="chips"><span class="chip">Product Design</span><span class="chip">App Design</span></div></a></li>
+        <li class="pc-nda"><a href="/work/dexter/">
+          <div class="pc-img pc-lockimg" aria-hidden="true"><span class="pl-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="pl-t">Under NDA</span><span class="pl-s">Password protected</span></div>
+          <div class="pc-meta"><span class="label">Fintech · 2026 · Private</span><span class="pc-go" aria-hidden="true">🔒</span></div>
+          <h3>Selling a payment device on instalments, in one field visit</h3>
+          <p class="pc-out">Field sales app: consent, binding, a live test and the charge in one call.</p>
+          <div class="chips"><span class="chip">App Design</span><span class="chip">UX Engineering</span></div></a></li>
         <li><a href="/work/bidding/">
           <div class="pc-img"><img src="assets/p/bidding/7f90be4e.webp" srcset="assets/p/bidding/7f90be4e-800.webp 800w, assets/p/bidding/7f90be4e.webp 1600w" sizes="(max-width: 700px) 100vw, 560px" width="1600" height="850" alt="A Bidding Strategy and Tiny Tweaks Transformed Truck Hiring Prices" loading="lazy" decoding="async"><span class="pc-badge"><b>−47%</b>care calls</span></div>
           <div class="pc-meta"><span class="label">Truck Lagbe · 2023</span><span class="pc-go" aria-hidden="true">↗</span></div>

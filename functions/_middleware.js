@@ -1,4 +1,6 @@
 // Password gate for the private (NDA) case study at /work/private/.
+// It runs on EVERY request (root middleware) and normalizes the path first, because the
+// static file server also answers tricks like /work//private/ or /work/%70rivate/.
 // The page and its images are not in this repository; they are uploaded with each
 // Cloudflare Pages deploy (see tools/deploy.sh). The password lives only in the
 // Pages project's secret PRIVATE_CASE_PASSWORD. Changing it signs everyone out.
@@ -88,13 +90,24 @@ button:hover{background:var(--accent);color:#fff}
   return new Response(html, { status: 401, headers: { 'Content-Type': 'text/html; charset=utf-8', ...PRIVATE } });
 }
 
+function normalize(pathname) {
+  let p = pathname;
+  for (let i = 0; i < 4; i++) { let d; try { d = decodeURIComponent(p); } catch (e) { d = unescape(p); } if (d === p) break; p = d; }
+  p = p.replace(/\\/g, '/').replace(/[\u0000-\u001f]/g, '').toLowerCase();
+  const out = [];
+  for (const seg of p.split('/')) { if (seg === '' || seg === '.') continue; if (seg === '..') out.pop(); else out.push(seg); }
+  return '/' + out.join('/') + (p.endsWith('/') && out.length ? '/' : '');
+}
+
 export async function onRequest({ request, env, next }) {
+  const path = normalize(new URL(request.url).pathname);
+  if (!(path === '/work/private' || path.startsWith('/work/private/') || path.startsWith('/work/private.'))) return next();
   const secret = env.PRIVATE_CASE_PASSWORD;
   if (!secret) return new Response('This page is not available right now.', { status: 503, headers: PRIVATE });
   const url = new URL(request.url);
   const token = await sign(secret, 'private-case-v1');
 
-  if (url.pathname === BASE + 'unlock') {
+  if (path === BASE + 'unlock') {
     if (request.method !== 'POST') return Response.redirect(url.origin + BASE, 303);
     let given = '';
     try { given = String((await request.formData()).get('password') || ''); } catch (e) {}
@@ -108,7 +121,7 @@ export async function onRequest({ request, env, next }) {
     return lockPage(true);
   }
 
-  if (url.pathname === BASE + 'lock') {
+  if (path === BASE + 'lock') {
     return new Response(null, { status: 303, headers: { Location: '/', 'Set-Cookie': `${COOKIE}=; Path=${BASE}; Max-Age=0; HttpOnly; Secure; SameSite=Lax`, ...PRIVATE } });
   }
 

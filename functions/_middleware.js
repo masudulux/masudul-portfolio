@@ -1,4 +1,4 @@
-// Password gate for the private (NDA) case study at /work/private/.
+// Password gate for the private case study at /work/private/.
 // It runs on EVERY request (root middleware) and normalizes the path first, because the
 // static file server also answers tricks like /work//private/ or /work/%70rivate/.
 // The page and its images are not in this repository; they are uploaded with each
@@ -75,8 +75,8 @@ button:hover{background:var(--accent);color:#fff}
 <body>
 <main class="card">
   <div class="lk" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-  <span class="label">Private case study · NDA</span>
-  <h1>This project is under NDA</h1>
+  <span class="label">Private case study</span>
+  <h1>This project is private</h1>
   <p>It's Private. Enter the password Masudul sent you to read it.</p>
   <form method="post" action="${BASE}unlock">
     <label for="pw">Password</label>

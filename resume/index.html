@@ -164,6 +164,28 @@ noscript .btn { margin-top: 1rem; }
 @media (min-width: 641px) { .dock .share { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media print { .nav, .dock, .toast, .frame-label { display: none !important; } .stage-wrap { background: none; border: 0; } .paper { box-shadow: none; } }
+
+/* ==== Dec 2026 SEO pass: resume as text ==== */
+.rtext { width: min(100%, 820px); margin: 1.25rem auto 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.rtext summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .95rem 1.15rem; font: 500 .92rem var(--body); }
+.rtext summary::-webkit-details-marker { display: none; }
+.rtext summary svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; flex: none; }
+.rtext[open] summary svg { transform: rotate(180deg); }
+.rtext summary:hover { color: var(--accent); }
+.rt-body { padding: .25rem 1.15rem 1.4rem; border-top: 1px solid var(--line); font-size: .95rem; line-height: 1.6; }
+.rt-body h2 { font-family: var(--display); font-weight: 500; font-size: 1.6rem; letter-spacing: -.02em; margin: 1.1rem 0 .1rem; }
+.rt-body h3 { font-family: var(--mono); font-weight: 500; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 1.6rem 0 .5rem; }
+.rt-body h4 { font-family: var(--display); font-weight: 500; font-size: 1.08rem; margin: 1rem 0 0; }
+.rt-body h4 span, .rt-meta, .rt-role { color: var(--muted); }
+.rt-meta { font-family: var(--mono); font-size: .74rem; margin: .1rem 0 .4rem; }
+.rt-sub { font-weight: 600; margin: .7rem 0 .2rem; }
+.rt-contact { font-size: .88rem; }
+.rt-body p { margin: .35rem 0; }
+.rt-body ul { margin: .2rem 0 .4rem; padding-left: 1.15rem; }
+.rt-body li { margin: .2rem 0; }
+.rt-body a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.rt-body a:hover { color: var(--accent); }
+@media print { .rtext { display: none; } }
 </style>
 <link rel="alternate" type="application/rss+xml" title="Masudul Haque · Articles" href="https://hellomasudul.com/feed.xml">
 
@@ -196,6 +218,83 @@ noscript .btn { margin-top: 1rem; }
   .f-btn { padding: .55rem .8rem; font-size: .8rem; }
 }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfilePage",
+   "@id": "https://hellomasudul.com/resume/#webpage",
+   "url": "https://hellomasudul.com/resume/",
+   "name": "Resume · Masudul Haque, Senior UI/UX Designer",
+   "inLanguage": "en",
+   "dateModified": "2026-12-16",
+   "isPartOf": {
+    "@id": "https://hellomasudul.com/#website"
+   },
+   "mainEntity": {
+    "@id": "https://hellomasudul.com/#person"
+   },
+   "primaryImageOfPage": "https://hellomasudul.com/assets/resume-preview.webp",
+   "associatedMedia": {
+    "@type": "MediaObject",
+    "contentUrl": "https://hellomasudul.com/assets/Masudul-Haque-Resume.pdf",
+    "encodingFormat": "application/pdf",
+    "name": "Masudul Haque resume (PDF)"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://hellomasudul.com/#person",
+   "name": "Masudul Haque",
+   "alternateName": [
+    "Md. Masudul Haque",
+    "Masud"
+   ],
+   "url": "https://hellomasudul.com/",
+   "image": "https://hellomasudul.com/assets/masudul.jpg",
+   "jobTitle": "Senior UI/UX Designer",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "Intelligent Machines",
+    "url": "https://intelmachines.ai"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "North South University"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dhaka",
+    "addressCountry": "BD"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/masudulnsu/",
+    "https://www.behance.net/masudulhaque1",
+    "https://dribbble.com/masudulhaque",
+    "https://medium.com/@masudul.ux"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://hellomasudul.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Resume",
+     "item": "https://hellomasudul.com/resume/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -229,6 +328,83 @@ noscript .btn { margin-top: 1rem; }
           <div class="shimmer" aria-hidden="true"></div>
         </div>
       </div>
+      <details class="rtext" id="text">
+        <summary><span>Read the resume as text</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <article class="rt-body" aria-label="Resume text">
+          <header>
+            <h2>Md Masudul Haque</h2>
+            <p class="rt-role">Senior UI/UX Designer · Dhaka, Bangladesh</p>
+            <p class="rt-contact"><a href="mailto:masudul.ux@gmail.com">masudul.ux@gmail.com</a> · <a href="https://www.linkedin.com/in/masudulnsu/" rel="me">linkedin.com/in/masudulnsu</a> · <a href="https://hellomasudul.com/">hellomasudul.com</a></p>
+            <p>Senior UI/UX Designer with 6+ years of experience designing scalable B2B SaaS and consumer products. Skilled in simplifying complex problems, driving product thinking, and balancing user needs with business goals. Currently working as an augmented resource for Bangladesh’s largest MFS company.</p>
+          </header>
+
+          <h3>Experience</h3>
+          <section>
+            <h4>Intelligent Machines <span>· Senior UI/UX Designer</span></h4>
+            <p class="rt-meta">Sep 2026 – Present · SKS Tower, Mohakhali, Dhaka</p>
+            <p>Working as an augmented UI/UX design resource for bKash Limited, contributing to digital products and user experiences while collaborating with cross-functional teams.</p>
+          </section>
+          <section>
+            <h4>Truck Lagbe Ltd. <span>· Jun 2022 – Sep 2026</span></h4>
+            <p class="rt-meta">Mohakhali DOHS, Dhaka</p>
+            <p class="rt-sub">Sr. Product Designer · Jan 2024 – Sep 2026</p>
+            <ul>
+              <li>Lead the design team, owning end-to-end design processes from research to delivery.</li>
+              <li>Multi-million revenue opportunity: designed and launched an enterprise vendor management SaaS platform, creating a new B2B revenue stream.</li>
+              <li>16% increase in platform completion: improved the CR model experience by addressing key user drop-offs.</li>
+              <li>1.20 Crore BDT in annual savings: designed a promo-control solution that reduced promotional leakage and improved spending control.</li>
+              <li>Partner with VP, CTO and CEO to align UX strategy with company-wide goals.</li>
+            </ul>
+            <p class="rt-sub">Product Designer · Jun 2022 – Dec 2023</p>
+            <ul>
+              <li>Revamped the company website with a truck-hiring system, increasing monthly traffic by 55% and boosting booking performance by 70%.</li>
+              <li>Improved payment accessibility by designing and launching an MFS-based earnings withdrawal system for truck owners.</li>
+              <li>Launched a used-truck buy and sell marketplace (C2C), attracting 3,500+ monthly visitors and boosting GTV.</li>
+              <li>Established and maintained 2 design systems, saving 45+ design-dev workflow hours weekly.</li>
+              <li>Collaborated cross-functionally with Product, Tech, Growth and Marketing teams.</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Techtsy SDN. BHD <span>· Dec 2020 – May 2022</span></h4>
+            <p class="rt-meta">Malaysia (Remote)</p>
+            <p class="rt-sub">Senior UI/UX Designer · Sep 2021 – May 2022</p>
+            <ul>
+              <li>Led the design and graphics team; oversaw the end-to-end UI/UX process.</li>
+              <li>Delivered 25+ digital products (apps, web apps, websites, control panels) contributing to $200K+ in project revenue.</li>
+            </ul>
+            <p class="rt-sub">UI/UX Designer · Dec 2020 – Sep 2021</p>
+            <ul>
+              <li>Prepared and presented UX proposals to stakeholders.</li>
+              <li>Designed My Pasar Borong (Malaysia’s grocery marketplace), generating 10,000+ jobs for riders, shoppers and managers.</li>
+            </ul>
+          </section>
+          <section>
+            <h4>Fiverr <span>· User Experience Designer</span></h4>
+            <p class="rt-meta">May 2020 – Nov 2020 · Remote</p>
+            <p>Completed multiple UX/UI projects with 5-star ratings and earned the Top Earner badge in LEDP, Bangladesh ICT Division.</p>
+          </section>
+
+          <h3>Education</h3>
+          <p><strong>North South University</strong>, Bachelor of Science in Computer Science &amp; Engineering (2016 – 2020), CGPA 3.22 out of 4.00</p>
+
+          <h3>Skills</h3>
+          <p>Product Design · AI-Driven Design · Team Leadership · UX Research · User Interviews · Wireframing &amp; Prototyping · Usability Testing · Design Systems · Competitive Analysis · Cross-functional Collaboration</p>
+
+          <h3>Tools &amp; AI</h3>
+          <p>Figma · Claude &amp; Cowork · Codex · v0 by Vercel · Lovable · Perplexity · Adobe XD · Adobe Illustrator</p>
+
+          <h3>Certificates &amp; training</h3>
+          <ul>
+            <li>Foundations of User Experience (UX) Design, Google · Coursera, 10 May 2022</li>
+            <li>Start the UX Design Process: Empathize, Define, and Ideate, Google · Coursera, 8 Oct 2022</li>
+            <li>Business Communication, Anudip Foundation, Sep 2022</li>
+            <li>UI/UX &amp; Graphic Design, LEDP of the Ministry of ICT, Bangladesh, 15 Jun – 30 Nov 2020</li>
+          </ul>
+
+          <h3>Links</h3>
+          <p><a href="https://hellomasudul.com/">Portfolio</a> · <a href="https://www.behance.net/masudulhaque1" rel="me">Behance</a> · <a href="https://medium.com/@masudul.ux" rel="me">Articles on Medium</a></p>
+        </article>
+      </details>
       <noscript><a class="btn primary" href="/assets/Masudul-Haque-Resume.pdf" download>Download PDF</a></noscript>
     </div>
   </section>

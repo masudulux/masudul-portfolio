@@ -4,9 +4,13 @@
 // The page and its images are not in this repository; they are uploaded with each
 // Cloudflare Pages deploy (see tools/deploy.sh). The password lives only in the
 // Pages project's secret PRIVATE_CASE_PASSWORD. Changing it signs everyone out.
+// Unlocking lasts only while the page is open: the cookie is a browser-session cookie
+// holding a signed expiry (IDLE seconds). The open page refreshes it every minute,
+// clears it when the page is closed or left, and reloads itself if the browser
+// shows it again from the back/forward cache, so returning asks for the password.
 
 const COOKIE = 'dx_pass';
-const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+const IDLE = 5 * 60; // unlock expires 5 minutes after the page was last open
 const BASE = '/work/private/';
 
 async function sign(secret, msg) {
@@ -28,6 +32,13 @@ function readCookie(req, name) {
   return m ? m[1] : '';
 }
 
+// Added to every private HTML page. Only the top-level page acts (not the prototype iframe).
+const KEEPALIVE = `<script>(function(){if(window.top!==window)return;var B='${BASE}';
+var ping=function(){fetch(B+'ping',{method:'POST',credentials:'same-origin',cache:'no-store'}).then(function(r){if(r.status===401)location.reload()}).catch(function(){})};
+var t=setInterval(ping,60000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')ping()});
+addEventListener('pagehide',function(){clearInterval(t);try{fetch(B+'lock',{method:'POST',keepalive:true,credentials:'same-origin'})}catch(e){}});
+addEventListener('pageshow',function(e){if(e.persisted)location.reload()});})();</script>`;
 const PRIVATE = {
   'Cache-Control': 'private, no-store',
   'X-Robots-Tag': 'noindex, nofollow, noarchive',
@@ -105,7 +116,15 @@ export async function onRequest({ request, env, next }) {
   const secret = env.PRIVATE_CASE_PASSWORD;
   if (!secret) return new Response('This page is not available right now.', { status: 503, headers: PRIVATE });
   const url = new URL(request.url);
-  const token = await sign(secret, 'private-case-v1');
+  const now = Math.floor(Date.now() / 1000);
+  const issue = async () => { const exp = now + IDLE; return `${exp}.${await sign(secret, 'private-case-v2.' + exp)}`; };
+  const setCookie = (v) => `${COOKIE}=${v}; Path=${BASE}; HttpOnly; Secure; SameSite=Strict`;
+  const clearCookie = `${COOKIE}=; Path=${BASE}; Max-Age=0; HttpOnly; Secure; SameSite=Strict`;
+  const valid = async (v) => {
+    const m = /^(\d{10})\.([0-9a-f]{64})$/.exec(v || '');
+    if (!m || Number(m[1]) < now || Number(m[1]) > now + IDLE + 60) return false;
+    return same(m[2], await sign(secret, 'private-case-v2.' + m[1]));
+  };
 
   if (path === BASE + 'unlock') {
     if (request.method !== 'POST') return Response.redirect(url.origin + BASE, 303);
@@ -114,7 +133,7 @@ export async function onRequest({ request, env, next }) {
     if (same(await sign(secret, given.trim()), await sign(secret, secret))) {
       return new Response(null, {
         status: 303,
-        headers: { Location: BASE, 'Set-Cookie': `${COOKIE}=${token}; Path=${BASE}; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`, ...PRIVATE },
+        headers: { Location: BASE, 'Set-Cookie': setCookie(await issue()), ...PRIVATE },
       });
     }
     await new Promise((r) => setTimeout(r, 700)); // slow down guessing
@@ -122,16 +141,23 @@ export async function onRequest({ request, env, next }) {
   }
 
   if (path === BASE + 'lock') {
-    return new Response(null, { status: 303, headers: { Location: '/', 'Set-Cookie': `${COOKIE}=; Path=${BASE}; Max-Age=0; HttpOnly; Secure; SameSite=Lax`, ...PRIVATE } });
+    if (request.method === 'POST') return new Response(null, { status: 204, headers: { 'Set-Cookie': clearCookie, ...PRIVATE } });
+    return new Response(null, { status: 303, headers: { Location: '/', 'Set-Cookie': clearCookie, ...PRIVATE } });
   }
 
-  if (!same(readCookie(request, COOKIE), token)) {
+  if (!(await valid(readCookie(request, COOKIE)))) {
     const wantsPage = (request.headers.get('Accept') || '').includes('text/html');
     return wantsPage ? lockPage(false) : new Response('Unauthorized', { status: 401, headers: PRIVATE });
   }
+  if (path === BASE + 'ping') {
+    return new Response(null, { status: 204, headers: { 'Set-Cookie': setCookie(await issue()), ...PRIVATE } });
+  }
 
   const res = await next();
-  const out = new Response(res.body, res);
+  let out = new Response(res.body, res);
   for (const [k, v] of Object.entries(PRIVATE)) out.headers.set(k, v);
+  if ((out.headers.get('Content-Type') || '').includes('text/html')) {
+    out = new HTMLRewriter().on('body', { element(el) { el.append(KEEPALIVE, { html: true }); } }).transform(out);
+  }
   return out;
 }

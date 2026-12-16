@@ -94,7 +94,7 @@ button:hover{background:var(--accent);color:#fff}
     <div class="f"><input id="pw" name="password" type="password" autocomplete="current-password" required autofocus${error ? ' aria-invalid="true" aria-describedby="e"' : ''}><button type="submit">Unlock</button></div>
     ${error ? '<p class="err" id="e" role="alert">That password didn\'t work. Check it and try again.</p>' : ''}
   </form>
-  <div class="foot"><a href="/">← Back to portfolio</a><a href="mailto:masudul.ux@gmail.com?subject=Access%20to%20your%20private%20case%20study">Ask for access</a></div>
+  <div class="foot"><a href="/">← Back to portfolio</a><a href="mailto:masudul.ux@gmail.com?subject=Access%20to%20your%20private%20case%20study&amp;body=Hi%20Masudul%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20read%20your%20private%20case%20study.%20Could%20you%20share%20the%20password%3F%0A%0AName%3A%0ACompany%20and%20role%3A%0A%0AThanks%21">Ask for access</a></div>
 </main>
 </body>
 </html>`;

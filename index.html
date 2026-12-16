@@ -131,6 +131,7 @@
   --accent: #f25a1d;      /* Masud's Notion orange, used sparingly */
   --select: #2f6bff;      /* Figma-style selection blue */
   --select-ink: #ffffff;
+  --indigo: #4f46e5;      /* hero dot field */
   --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --body: "Geist", "Helvetica Neue", Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -139,12 +140,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f110f; --surface: #171a17; --fg: #ecefe9; --muted: #9aa096; --line: #2a2e29;
-    --accent: #ff7a45; --select: #5b8cff; --select-ink: #0f110f; color-scheme: dark;
+    --accent: #ff7a45; --select: #5b8cff; --select-ink: #0f110f; --indigo: #818cf8; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0f110f; --surface: #171a17; --fg: #ecefe9; --muted: #9aa096; --line: #2a2e29;
-  --accent: #ff7a45; --select: #5b8cff; --select-ink: #0f110f; color-scheme: dark;
+  --accent: #ff7a45; --select: #5b8cff; --select-ink: #0f110f; --indigo: #818cf8; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -1862,7 +1863,7 @@ document.querySelectorAll('.copy').forEach(function (btn) {
       dpr = Math.min(2, devicePixelRatio || 1);
       W = hero.clientWidth; H = hero.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      dotC = css('--line'); selC = css('--select'); accC = css('--accent');
+      dotC = css('--line'); selC = css('--indigo'); accC = css('--accent');
     };
     size(); addEventListener('resize', size);
     matchMedia('(prefers-color-scheme: dark)').addEventListener && matchMedia('(prefers-color-scheme: dark)').addEventListener('change', size);

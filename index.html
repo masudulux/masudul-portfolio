@@ -1049,9 +1049,65 @@ section.kw-block { padding-block: var(--s5) 0; }
   .f-btn { padding: .55rem .8rem; font-size: .8rem; }
 }
 </style>
+<style>/* Dec 2026 Articles redesign: editorial index list + cursor-follow cover preview */
+#articles .posts.ix { display: block; border-top: 1px solid var(--line); }
+#articles .ix .post { position: relative; display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto 44px; align-items: center; gap: var(--s3);
+  padding: 1.35rem .9rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; isolation: isolate; }
+#articles .ix .post::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--surface); border-radius: 12px;
+  transform: scaleY(.6); opacity: 0; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+#articles .ix .post:hover::before, #articles .ix .post:focus-within::before { transform: none; opacity: 1; }
+#articles .ix .post:hover { border-bottom-color: transparent; }
+.ix-n { font: 500 .78rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .04em; transition: color .3s; }
+#articles .ix .post h3 { margin: 0; font-size: clamp(1.15rem, 1.9vw, 1.55rem); line-height: 1.2; letter-spacing: -.022em; display: block; overflow: visible; }
+#articles .ix .post:hover h3 { color: var(--fg); }
+/* the text moves, not the h3: a transform on the h3 would shrink the full-row link to the title */
+.ix h3 a span { display: inline-block; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.ix .post:hover h3 a span { transform: translateX(6px); }
+#articles .ix .post h3 a::after { border-radius: 12px; }
+.ix-meta { display: flex; align-items: center; gap: 1.1rem; font: 500 .76rem var(--mono); color: var(--muted); letter-spacing: .02em; white-space: nowrap; }
+.ix-meta time { min-width: 7rem; }
+.ix-src { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: .4rem; padding: .32rem .6rem .32rem .5rem; border: 1px solid var(--line);
+  border-radius: 99px; color: var(--fg); text-decoration: none; background: var(--bg); min-width: 7.2rem; transition: border-color .2s, color .2s; }
+.ix-src::after { content: ""; position: absolute; inset: -9px -6px; } /* bigger tap target */
+.ix-src svg { width: 13px; height: 13px; flex: none; }
+.ix-src i { font-style: normal; color: var(--muted); margin-left: auto; transition: transform .25s, color .2s; }
+.ix-src:hover { border-color: var(--accent); color: var(--accent); }
+.ix-src:hover i { color: var(--accent); transform: translate(2px, -2px); }
+.ix-go { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--fg);
+  transition: background .3s, border-color .3s, color .3s, transform .45s cubic-bezier(.2,.7,.2,1); }
+.ix-go svg { width: 18px; height: 18px; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+#articles .ix .post:hover .ix-go { background: var(--accent); border-color: var(--accent); color: #fff; }
+#articles .ix .post:hover .ix-go svg { transform: rotate(45deg); }
+#articles .ix .post:hover .ix-n { color: var(--accent); }
+/* "Latest" tag on the newest post */
+#articles .ix .post:first-child h3 a span::after { content: "Latest"; display: inline-block; vertical-align: .3em; margin-left: .6rem; padding: .18rem .5rem;
+  font: 500 .62rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 99px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+/* Floating cover that follows the pointer (desktop with a mouse only, added by JS) */
+.ix-peek { position: fixed; left: 0; top: 0; z-index: 40; width: 300px; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; pointer-events: none;
+  border: 1px solid var(--line); background: var(--surface); box-shadow: 0 24px 60px -20px rgba(0,0,0,.35);
+  opacity: 0; scale: .85; transition: opacity .25s, scale .35s cubic-bezier(.2,.7,.2,1); will-change: translate, rotate; }
+.ix-peek.on { opacity: 1; scale: 1; }
+.ix-peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
+.ix-peek img.on { opacity: 1; }
+@media (max-width: 900px) { #articles .ix .post { grid-template-columns: 2.4rem minmax(0, 1fr) 40px; row-gap: .55rem; }
+  #articles .ix .post h3 { grid-column: 2; } .ix-meta { grid-column: 2; grid-row: 2; } .ix-go { grid-column: 3; grid-row: 1 / span 2; width: 40px; height: 40px; }
+  .ix-n { grid-row: 1; align-self: start; padding-top: .35rem; } }
+@media (max-width: 560px) {
+  #articles .ix .post { grid-template-columns: minmax(0, 1fr) 36px; gap: .5rem var(--s2); padding: 1.1rem .25rem; }
+  .ix-n { display: none; }
+  #articles .ix .post h3 { grid-column: 1; grid-row: 2; font-size: 1.08rem; }
+  .ix-meta { grid-column: 1; grid-row: 1; gap: .8rem; font-size: .7rem; }
+  .ix-meta time { min-width: 0; }
+  .ix-src { padding: .22rem .5rem .22rem .42rem; min-width: 0; }
+  .ix-go { grid-column: 2; grid-row: 1 / span 2; width: 36px; height: 36px; }
+  .ix-go svg { width: 15px; height: 15px; }
+  #articles .ix .post:first-child h3 a span::after { font-size: .56rem; margin-left: .45rem; }
+  .ix .post:hover h3 a span { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ix h3 a span, .ix-go, .ix-go svg, #articles .ix .post::before { transition: none; } .ix-peek { display: none; } }
+</style>
 <style>/* Dec 2026 less-text pass: articles + craft */
-#articles .posts .post-img{display:none}
-#articles .posts .post{grid-template-columns:1fr}
 #craft .kc-list{display:flex;flex-wrap:wrap;gap:8px}
 #craft .kc-list li{padding:6px 12px;border-radius:99px;font-size:.85rem}
 #craft .kc-list li svg{display:none}
@@ -1513,42 +1569,33 @@ section.kw-block { padding-block: var(--s5) 0; }
         <h2>Articles</h2>
         <p>Things I've written about design, on Medium and elsewhere. Read them here, or on the original platform.</p>
       </div>
-      <!-- To add an article: copy one <li class="post"> below (newest first), then add a matching
-           <article class="case post-v" data-case="a-<slug>"> block before the footer and run
-           python3 tools/build_case_pages.py. For a post you only want to link to, point the h3 link
-           at the original URL with target="_blank" and skip the article block. -->
-      <ul class="posts">
-        <li class="post">
-          <div class="post-img"><img onerror="this.remove()" src="https://cdn-images-1.medium.com/max/1600/1*T6pjALAT7RkOgLF_zLIfow.png" width="1536" height="1024" alt="" loading="lazy" decoding="async"></div>
-          <div>
-            <div class="post-meta"><span class="label post-src"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.9"/><ellipse cx="17.6" cy="12" rx="3.4" ry="6.5"/><ellipse cx="22.6" cy="12" rx="1.2" ry="5.8"/></svg>Medium</span><span class="label"><time datetime="2026-12-06">Dec 6, 2026</time></span><span class="label">4 min read</span></div>
-            <h3><a href="/articles/ai-product-delivery/">Why AI Makes Coding 10× Faster, But Not Product Delivery</a></h3>
-            <div class="post-act"><span class="post-go">Read article →</span><a class="post-ext" href="https://medium.com/@masudul.ux/why-ai-makes-coding-10-faster-but-not-product-delivery-e6dd619999c8" target="_blank" rel="noopener">On Medium ↗</a></div>
-          </div>
+      <!-- To add an article: copy one <li class="post"> below to the top (newest first), renumber the
+           .ix-n counters, set data-cover to the cover image (shown as the hover preview on desktop),
+           then create articles/<slug>/index.html by cloning an existing article page. -->
+      <ul class="posts ix">
+        <li class="post" data-cover="https://cdn-images-1.medium.com/max/1600/1*T6pjALAT7RkOgLF_zLIfow.png">
+          <span class="ix-n" aria-hidden="true">01</span>
+          <h3><a href="/articles/ai-product-delivery/"><span>Why AI Makes Coding 10× Faster, But Not Product Delivery</span></a></h3>
+          <div class="ix-meta"><a class="ix-src" href="https://medium.com/@masudul.ux/why-ai-makes-coding-10-faster-but-not-product-delivery-e6dd619999c8" target="_blank" rel="noopener" aria-label="Read on Medium (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.9"/><ellipse cx="17.6" cy="12" rx="3.4" ry="6.5"/><ellipse cx="22.6" cy="12" rx="1.2" ry="5.8"/></svg><span>Medium</span><i aria-hidden="true">↗</i></a><time datetime="2026-12-06">Dec 6, 2026</time><span class="ix-rt">4 min</span></div>
+          <span class="ix-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </li>
-        <li class="post">
-          <div class="post-img"><img onerror="this.remove()" src="https://cdn-images-1.medium.com/max/1600/1*nmslWGfKLIHuzvDf7fz10g.png" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-          <div>
-            <div class="post-meta"><span class="label post-src"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.9"/><ellipse cx="17.6" cy="12" rx="3.4" ry="6.5"/><ellipse cx="22.6" cy="12" rx="1.2" ry="5.8"/></svg>Medium</span><span class="label"><time datetime="2026-12-01">Dec 1, 2026</time></span><span class="label">3 min read</span></div>
-            <h3><a href="/articles/booking-quality/">Price Gets the First Booking. Quality Gets the Second One.</a></h3>
-            <div class="post-act"><span class="post-go">Read article →</span><a class="post-ext" href="https://medium.com/@masudul.ux/price-gets-the-first-booking-quality-gets-the-second-one-3ff86f769dc5" target="_blank" rel="noopener">On Medium ↗</a></div>
-          </div>
+        <li class="post" data-cover="https://cdn-images-1.medium.com/max/1600/1*nmslWGfKLIHuzvDf7fz10g.png">
+          <span class="ix-n" aria-hidden="true">02</span>
+          <h3><a href="/articles/booking-quality/"><span>Price Gets the First Booking. Quality Gets the Second One.</span></a></h3>
+          <div class="ix-meta"><a class="ix-src" href="https://medium.com/@masudul.ux/price-gets-the-first-booking-quality-gets-the-second-one-3ff86f769dc5" target="_blank" rel="noopener" aria-label="Read on Medium (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.9"/><ellipse cx="17.6" cy="12" rx="3.4" ry="6.5"/><ellipse cx="22.6" cy="12" rx="1.2" ry="5.8"/></svg><span>Medium</span><i aria-hidden="true">↗</i></a><time datetime="2026-12-01">Dec 1, 2026</time><span class="ix-rt">3 min</span></div>
+          <span class="ix-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </li>
-        <li class="post">
-          <div class="post-img"><img onerror="this.remove()" src="https://cdn-images-1.medium.com/max/1600/1*RS_y9hv8dYDJiCbIeGwCNg@2x.jpeg" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
-          <div>
-            <div class="post-meta"><span class="label post-src"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.9"/><ellipse cx="17.6" cy="12" rx="3.4" ry="6.5"/><ellipse cx="22.6" cy="12" rx="1.2" ry="5.8"/></svg>Medium</span><span class="label"><time datetime="2026-11-03">Nov 3, 2026</time></span><span class="label">2 min read</span></div>
-            <h3><a href="/articles/white-space/">White Space Isn’t Empty Space. It’s Your Loudest Design Tool.</a></h3>
-            <div class="post-act"><span class="post-go">Read article →</span><a class="post-ext" href="https://medium.com/@masudul.ux/white-space-isnt-empty-space-it-s-your-loudest-design-tool-7fa2ac535183" target="_blank" rel="noopener">On Medium ↗</a></div>
-          </div>
+        <li class="post" data-cover="https://cdn-images-1.medium.com/max/1600/1*RS_y9hv8dYDJiCbIeGwCNg@2x.jpeg">
+          <span class="ix-n" aria-hidden="true">03</span>
+          <h3><a href="/articles/white-space/"><span>White Space Isn’t Empty Space. It’s Your Loudest Design Tool.</span></a></h3>
+          <div class="ix-meta"><a class="ix-src" href="https://medium.com/@masudul.ux/white-space-isnt-empty-space-it-s-your-loudest-design-tool-7fa2ac535183" target="_blank" rel="noopener" aria-label="Read on Medium (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.9"/><ellipse cx="17.6" cy="12" rx="3.4" ry="6.5"/><ellipse cx="22.6" cy="12" rx="1.2" ry="5.8"/></svg><span>Medium</span><i aria-hidden="true">↗</i></a><time datetime="2026-11-03">Nov 3, 2026</time><span class="ix-rt">2 min</span></div>
+          <span class="ix-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </li>
-        <li class="post">
-          <div class="post-img"><img onerror="this.remove()" src="/assets/a/designer-pm.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></div>
-          <div>
-            <div class="post-meta"><span class="label post-src"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>LinkedIn</span><span class="label"><time datetime="2024-09-29">Sep 29, 2024</time></span><span class="label">2 min read</span></div>
-            <h3><a href="/articles/designers-and-pms/">Why Product Designers and Product Managers Need Each Other</a></h3>
-            <div class="post-act"><span class="post-go">Read article →</span><a class="post-ext" href="https://www.linkedin.com/pulse/why-product-designers-managers-need-each-other-my-journey-haque-nmudc/" target="_blank" rel="noopener">On LinkedIn ↗</a></div>
-          </div>
+        <li class="post" data-cover="/assets/a/designer-pm.webp">
+          <span class="ix-n" aria-hidden="true">04</span>
+          <h3><a href="/articles/designers-and-pms/"><span>Why Product Designers and Product Managers Need Each Other</span></a></h3>
+          <div class="ix-meta"><a class="ix-src" href="https://www.linkedin.com/pulse/why-product-designers-managers-need-each-other-my-journey-haque-nmudc/" target="_blank" rel="noopener" aria-label="Read on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg><span>LinkedIn</span><i aria-hidden="true">↗</i></a><time datetime="2024-09-29">Sep 29, 2024</time><span class="ix-rt">2 min</span></div>
+          <span class="ix-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </li>
       </ul>
       <div class="c-follow home-follow"><div><span class="label">Follow along</span><h2>Get new posts on product design and AI.</h2></div><div class="f-links"><a class="f-btn" href="https://www.linkedin.com/in/masudulnsu/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>Follow on LinkedIn</a><a class="f-btn" href="https://medium.com/@masudul.ux" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6.8" cy="12" rx="6.8" ry="6.9"/><ellipse cx="17.6" cy="12" rx="3.4" ry="6.5"/><ellipse cx="22.6" cy="12" rx="1.2" ry="5.8"/></svg>Follow on Medium</a></div></div>
@@ -2235,5 +2282,51 @@ document.querySelectorAll('.kc').forEach(function (c) {
 
 <!-- Cloudflare Web Analytics: privacy-friendly, no cookies. Tracks /work/ page changes too. -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0447a61b98084810a47863bfde513e9b"}'></script>
+<script>// Articles: a cover preview that trails the pointer over the list (mouse + motion allowed only)
+(function () {
+  var list = document.querySelector('#articles .ix');
+  if (!list || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var peek = document.createElement('div'), rows = [].slice.call(list.querySelectorAll('.post')), imgs = [];
+  peek.className = 'ix-peek'; peek.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(peek);
+  var tx = 0, ty = 0, x = 0, y = 0, on = false, offAt = 0, running = false;
+  // covers load only when the section is about to be seen
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    rows.forEach(function (li, i) {
+      var im = new Image(); im.alt = ''; im.decoding = 'async';
+      im.onerror = function () { im.remove(); imgs[i] = null; };
+      im.src = li.dataset.cover.replace('/max/1600/', '/max/800/');
+      peek.appendChild(im); imgs[i] = im;
+    });
+  }, { rootMargin: '300px' });
+  io.observe(list);
+  function aim(e) {
+    // get out of the way while the pointer is on the "On Medium" pill
+    peek.classList.toggle('on', on && !e.target.closest('.ix-src'));
+    tx = Math.min(e.clientX + 28, innerWidth - 316);
+    ty = Math.max(12, Math.min(e.clientY - 94, innerHeight - 200));
+  }
+  function hide() { if (on) { on = false; offAt = performance.now(); peek.classList.remove('on'); } }
+  function frame() {
+    var dx = (tx - x) * .16; x += dx; y += (ty - y) * .16;
+    peek.style.translate = x + 'px ' + y + 'px';
+    peek.style.rotate = Math.max(-8, Math.min(8, dx * .6)) + 'deg';
+    if (on || performance.now() - offAt < 400) requestAnimationFrame(frame); else running = false;
+  }
+  rows.forEach(function (li, i) {
+    li.addEventListener('mouseenter', function (e) {
+      if (!imgs[i]) return hide();
+      imgs.forEach(function (im, k) { if (im) im.classList.toggle('on', k === i); });
+      on = true; aim(e);
+      if (!running) { x = tx; y = ty; running = true; requestAnimationFrame(frame); }
+    });
+  });
+  list.addEventListener('mousemove', aim);
+  list.addEventListener('mouseleave', hide);
+  addEventListener('scroll', hide, { passive: true });
+})();
+</script>
 </body>
 </html>
